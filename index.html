@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>WinImage Studio — Lightweight Image Editor, Cropper, Filters &amp; ICO Converter</title>
-  <meta name="description" content="WinImage Studio — Lightweight offline-capable Windows 11 Fluent image editor, cropper, 18 real-time filters, eraser &amp; clone stamp retouch, vector shapes, text &amp; multi-resolution ICO converter." />
+  <meta name="description"
+    content="WinImage Studio — Lightweight offline-capable Windows 11 Fluent image editor, cropper, 18 real-time filters, eraser &amp; clone stamp retouch, vector shapes, text &amp; multi-resolution ICO converter." />
   <meta name="theme-color" content="#141417" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta property="og:title" content="WinImage Studio — Lightweight Image Editor, Cropper, Filters &amp; ICO Converter" />
-  <meta property="og:description" content="Fast client-side Windows 11 Fluent image editor with crop presets, 18 filters, retouch eraser &amp; clone stamp, shapes, text, and multi-resolution .ICO export." />
+  <meta property="og:title"
+    content="WinImage Studio — Lightweight Image Editor, Cropper, Filters &amp; ICO Converter" />
+  <meta property="og:description"
+    content="Fast client-side Windows 11 Fluent image editor with crop presets, 18 filters, retouch eraser &amp; clone stamp, shapes, text, and multi-resolution .ICO export." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23141417'/%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='url(%23g)'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M6 24l6.5-6.5 4.2 4.2 3.3-3.3L26 24H6z' fill='%23ffffff' fill-opacity='0.92'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23141417'/%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='url(%23g)'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M6 24l6.5-6.5 4.2 4.2 3.3-3.3L26 24H6z' fill='%23ffffff' fill-opacity='0.92'/%3E%3C/svg%3E" />
   <style>
     /* ==========================================================================
-       1. WINDOWS 11 FLUENT DESIGN TOKENS (DARK MICA / ACRYLIC THEME)
+       
+    1. WINDOWS 11 FLUENT DESIGN TOKENS (DARK MICA / ACRYLIC THEME)
        ========================================================================== */
     :root {
       --bg-mica: #0d0f13;
@@ -53,7 +60,8 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100vw;
       height: 100vh;
       overflow: hidden;
@@ -80,13 +88,23 @@
     }
 
     /* Custom Fluent Scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
     }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
 
     /* ==========================================================================
        2. TOP COMMAND BAR (50px HEIGHT, FLUENT ACRYLIC)
@@ -159,6 +177,7 @@
       background: var(--text-muted);
       flex-shrink: 0;
     }
+
     .status-dot.ready {
       background: #10b981;
       box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
@@ -200,14 +219,17 @@
       transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
       white-space: nowrap;
     }
+
     .f-btn:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.085);
       border-color: rgba(255, 255, 255, 0.2);
     }
+
     .f-btn:active:not(:disabled) {
       transform: translateY(0.5px);
       background: rgba(255, 255, 255, 0.03);
     }
+
     .f-btn:disabled {
       opacity: 0.42;
       cursor: not-allowed;
@@ -220,6 +242,7 @@
       color: #ffffff;
       font-weight: 600;
     }
+
     .f-btn-primary:hover:not(:disabled) {
       background: linear-gradient(180deg, #38bdf8 0%, #0369a1 100%);
       border-color: #7dd3fc;
@@ -264,6 +287,7 @@
       padding: 2px;
       gap: 2px;
     }
+
     .segmented-pill .f-btn {
       height: 24px;
       border: none;
@@ -272,7 +296,11 @@
       padding: 0 7px;
       font-size: 11.5px;
     }
-    .segmented-pill .f-btn:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .segmented-pill .f-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
     .segmented-pill .f-btn.active {
       background: #232836;
       color: var(--accent-bright);
@@ -289,7 +317,9 @@
     }
 
     /* Form Controls */
-    .f-input, .f-select, .f-textarea {
+    .f-input,
+    .f-select,
+    .f-textarea {
       background: var(--bg-control);
       border: 1px solid var(--border-control);
       border-bottom-color: rgba(255, 255, 255, 0.22);
@@ -301,10 +331,14 @@
       outline: none;
       transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    .f-input:focus, .f-select:focus, .f-textarea:focus {
+
+    .f-input:focus,
+    .f-select:focus,
+    .f-textarea:focus {
       border-color: var(--accent-bright);
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
     }
+
     .f-textarea {
       width: 100%;
       resize: vertical;
@@ -322,6 +356,7 @@
       outline: none;
       cursor: pointer;
     }
+
     input[type="range"].f-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -334,6 +369,7 @@
       cursor: pointer;
       transition: transform 0.1s ease, background 0.12s ease;
     }
+
     input[type="range"].f-slider::-webkit-slider-thumb:hover {
       transform: scale(1.12);
       background: #7dd3fc;
@@ -350,7 +386,11 @@
       background: var(--bg-control);
       cursor: pointer;
     }
-    input[type="color"].f-color::-webkit-color-swatch-wrapper { padding: 0; }
+
+    input[type="color"].f-color::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
     input[type="color"].f-color::-webkit-color-swatch {
       border: none;
       border-radius: 4px;
@@ -370,7 +410,9 @@
       flex-shrink: 0;
       transition: all 0.12s ease;
     }
-    .mini-pipette:hover, .mini-pipette.active {
+
+    .mini-pipette:hover,
+    .mini-pipette.active {
       border-color: var(--accent-bright);
       background: var(--accent-soft);
       color: var(--accent-bright);
@@ -467,6 +509,7 @@
       font-size: 11px;
       color: var(--text-muted);
     }
+
     .kbd {
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -492,12 +535,14 @@
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
+
     .canvas-stage.eyedropper-active,
     .canvas-stage.eyedropper-active *,
     .canvas-stage.pick-source-active,
     .canvas-stage.pick-source-active * {
       cursor: crosshair !important;
     }
+
     .canvas-stage.retouch-brush-active,
     .canvas-stage.retouch-brush-active * {
       cursor: none !important;
@@ -526,7 +571,10 @@
       display: none;
       pointer-events: none;
     }
-    .compare-badge.visible { display: block; }
+
+    .compare-badge.visible {
+      display: block;
+    }
 
     /* Floating Touch/Desktop Helper Pill for Clone Stamp Source Point */
     .stamp-helper-pill {
@@ -550,11 +598,16 @@
       white-space: nowrap;
       max-width: calc(100% - 24px);
     }
-    .stamp-helper-pill.visible { display: inline-flex; }
+
+    .stamp-helper-pill.visible {
+      display: inline-flex;
+    }
+
     .stamp-helper-pill span {
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .stamp-helper-pill button {
       height: 22px;
       padding: 0 8px;
@@ -579,7 +632,11 @@
       z-index: 36;
       display: none;
     }
-    .stamp-reticle.visible { display: block; }
+
+    .stamp-reticle.visible {
+      display: block;
+    }
+
     .stamp-reticle::before {
       content: '';
       position: absolute;
@@ -588,6 +645,7 @@
       border: 2px solid #38bdf8;
       box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.65);
     }
+
     .stamp-reticle::after {
       content: '+';
       position: absolute;
@@ -613,7 +671,10 @@
       z-index: 880;
       display: none;
     }
-    .brush-cursor.visible { display: block; }
+
+    .brush-cursor.visible {
+      display: block;
+    }
 
     /* ==========================================================================
        5. INTERACTIVE 8-HANDLE CROP BOX & ELEMENT GIZMO
@@ -625,6 +686,7 @@
       cursor: move;
       z-index: 15;
     }
+
     .crop-box.retouch-passthrough {
       pointer-events: none;
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
@@ -636,8 +698,8 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(to right, rgba(255,255,255,0.24) 1px, transparent 1px) 33.33% 0 / 33.34% 100% repeat-x,
-        linear-gradient(to bottom, rgba(255,255,255,0.24) 1px, transparent 1px) 0 33.33% / 100% 33.34% repeat-y;
+        linear-gradient(to right, rgba(255, 255, 255, 0.24) 1px, transparent 1px) 33.33% 0 / 33.34% 100% repeat-x,
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 1px, transparent 1px) 0 33.33% / 100% 33.34% repeat-y;
     }
 
     .crop-dim-pill {
@@ -665,20 +727,61 @@
       z-index: 18;
       touch-action: none;
     }
+
     .crop-handle::after {
       content: '';
       position: absolute;
       inset: -12px;
       border-radius: 50%;
     }
-    .ch-nw { top: -6px; left: -6px; cursor: nwse-resize; }
-    .ch-n  { top: -6px; left: calc(50% - 5.5px); cursor: ns-resize; }
-    .ch-ne { top: -6px; right: -6px; cursor: nesw-resize; }
-    .ch-e  { top: calc(50% - 5.5px); right: -6px; cursor: ew-resize; }
-    .ch-se { bottom: -6px; right: -6px; cursor: nwse-resize; }
-    .ch-s  { bottom: -6px; left: calc(50% - 5.5px); cursor: ns-resize; }
-    .ch-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
-    .ch-w  { top: calc(50% - 5.5px); left: -6px; cursor: ew-resize; }
+
+    .ch-nw {
+      top: -6px;
+      left: -6px;
+      cursor: nwse-resize;
+    }
+
+    .ch-n {
+      top: -6px;
+      left: calc(50% - 5.5px);
+      cursor: ns-resize;
+    }
+
+    .ch-ne {
+      top: -6px;
+      right: -6px;
+      cursor: nesw-resize;
+    }
+
+    .ch-e {
+      top: calc(50% - 5.5px);
+      right: -6px;
+      cursor: ew-resize;
+    }
+
+    .ch-se {
+      bottom: -6px;
+      right: -6px;
+      cursor: nwse-resize;
+    }
+
+    .ch-s {
+      bottom: -6px;
+      left: calc(50% - 5.5px);
+      cursor: ns-resize;
+    }
+
+    .ch-sw {
+      bottom: -6px;
+      left: -6px;
+      cursor: nesw-resize;
+    }
+
+    .ch-w {
+      top: calc(50% - 5.5px);
+      left: -6px;
+      cursor: ew-resize;
+    }
 
     /* Element Selection Gizmo */
     .element-gizmo {
@@ -689,7 +792,10 @@
       z-index: 30;
       display: none;
     }
-    .element-gizmo.visible { display: block; }
+
+    .element-gizmo.visible {
+      display: block;
+    }
 
     .gz-corner {
       position: absolute;
@@ -701,16 +807,37 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
       touch-action: none;
     }
+
     .gz-corner::after {
       content: '';
       position: absolute;
       inset: -12px;
       border-radius: 50%;
     }
-    .gz-nw { top: -6px; left: -6px; cursor: nwse-resize; }
-    .gz-ne { top: -6px; right: -6px; cursor: nesw-resize; }
-    .gz-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
-    .gz-se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+
+    .gz-nw {
+      top: -6px;
+      left: -6px;
+      cursor: nwse-resize;
+    }
+
+    .gz-ne {
+      top: -6px;
+      right: -6px;
+      cursor: nesw-resize;
+    }
+
+    .gz-sw {
+      bottom: -6px;
+      left: -6px;
+      cursor: nesw-resize;
+    }
+
+    .gz-se {
+      bottom: -6px;
+      right: -6px;
+      cursor: nwse-resize;
+    }
 
     .gz-edge {
       position: absolute;
@@ -720,17 +847,49 @@
       display: none;
       touch-action: none;
     }
+
     .gz-edge::after {
       content: '';
       position: absolute;
       inset: -12px;
       border-radius: 50%;
     }
-    .element-gizmo.stretchable .gz-edge { display: block; }
-    .gz-n { top: -4px; left: calc(50% - 7px); width: 14px; height: 7px; cursor: ns-resize; }
-    .gz-s { bottom: -4px; left: calc(50% - 7px); width: 14px; height: 7px; cursor: ns-resize; }
-    .gz-w { left: -4px; top: calc(50% - 7px); width: 7px; height: 14px; cursor: ew-resize; }
-    .gz-e { right: -4px; top: calc(50% - 7px); width: 7px; height: 14px; cursor: ew-resize; }
+
+    .element-gizmo.stretchable .gz-edge {
+      display: block;
+    }
+
+    .gz-n {
+      top: -4px;
+      left: calc(50% - 7px);
+      width: 14px;
+      height: 7px;
+      cursor: ns-resize;
+    }
+
+    .gz-s {
+      bottom: -4px;
+      left: calc(50% - 7px);
+      width: 14px;
+      height: 7px;
+      cursor: ns-resize;
+    }
+
+    .gz-w {
+      left: -4px;
+      top: calc(50% - 7px);
+      width: 7px;
+      height: 14px;
+      cursor: ew-resize;
+    }
+
+    .gz-e {
+      right: -4px;
+      top: calc(50% - 7px);
+      width: 7px;
+      height: 14px;
+      cursor: ew-resize;
+    }
 
     .gz-rot-stem {
       position: absolute;
@@ -758,27 +917,36 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
       touch-action: none;
     }
+
     .gz-rot-knob::after {
       content: '';
       position: absolute;
       inset: -14px;
       border-radius: 50%;
     }
-    .gz-rot-knob:active { cursor: grabbing; }
+
+    .gz-rot-knob:active {
+      cursor: grabbing;
+    }
 
     /* Expanded 24px hit-radius targets on Touch / Stylus screens */
     @media (pointer: coarse) {
+
       .crop-handle::after,
       .gz-corner::after,
       .gz-edge::after,
       .gz-rot-knob::after {
         inset: -19px;
       }
+
       .f-btn {
         min-height: 32px;
       }
     }
-    .gz-rot-knob:active { cursor: grabbing; }
+
+    .gz-rot-knob:active {
+      cursor: grabbing;
+    }
 
     .gz-angle-hud {
       position: absolute;
@@ -797,7 +965,10 @@
       display: none;
       pointer-events: none;
     }
-    .gz-angle-hud.visible { display: block; }
+
+    .gz-angle-hud.visible {
+      display: block;
+    }
 
     /* ==========================================================================
        6. RIGHT INSPECTOR SIDEBAR (360px WIDTH, 4 FLUENT TABS + PINNED EXPORT)
@@ -846,7 +1017,11 @@
       cursor: pointer;
       transition: all 0.14s ease;
     }
-    .tab-trigger:hover { color: var(--text-primary); }
+
+    .tab-trigger:hover {
+      color: var(--text-primary);
+    }
+
     .tab-trigger.active {
       background: #202532;
       border-color: rgba(255, 255, 255, 0.08);
@@ -868,7 +1043,10 @@
       flex-direction: column;
       gap: 10px;
     }
-    .tab-pane.active { display: flex; }
+
+    .tab-pane.active {
+      display: flex;
+    }
 
     /* Fluent Inspector Cards */
     .f-card {
@@ -904,11 +1082,35 @@
       color: var(--text-secondary);
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-    .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
 
     /* Preset Buttons */
     .preset-item {
@@ -920,11 +1122,13 @@
       gap: 1px;
       text-align: left;
     }
+
     .preset-item strong {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
+
     .preset-item span {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -938,15 +1142,18 @@
       gap: 6px;
       align-items: end;
     }
+
     .input-stack {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
+
     .input-stack label {
       font-size: 11px;
       color: var(--text-secondary);
     }
+
     .input-stack input {
       width: 100%;
       font-family: var(--font-mono);
@@ -959,6 +1166,7 @@
       font-size: 11.5px;
       color: var(--text-secondary);
     }
+
     .slider-label-row strong {
       font-family: var(--font-mono);
       color: var(--text-primary);
@@ -972,6 +1180,7 @@
       gap: 6px;
       padding-top: 2px;
     }
+
     .duotone-swatch {
       height: 26px;
       border-radius: var(--radius-sm);
@@ -979,7 +1188,11 @@
       cursor: pointer;
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
-    .duotone-swatch:hover { transform: translateY(-1px); }
+
+    .duotone-swatch:hover {
+      transform: translateY(-1px);
+    }
+
     .duotone-swatch.active {
       border-color: #ffffff;
       box-shadow: 0 0 0 1.5px var(--accent-bright);
@@ -992,16 +1205,19 @@
       gap: 6px;
       align-items: center;
     }
+
     .numeric-stepper .f-btn {
       padding: 0;
       font-weight: 700;
       font-size: 14px;
     }
+
     .unit-input-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
+
     .unit-input-wrap input {
       width: 100%;
       padding: 4px 18px 4px 6px;
@@ -1009,6 +1225,7 @@
       font-size: 11.5px;
       text-align: right;
     }
+
     .unit-input-wrap span {
       position: absolute;
       right: 5px;
@@ -1037,11 +1254,13 @@
       font-size: 11.5px;
       color: var(--text-secondary);
     }
+
     .color-group {
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
+
     .fluent-check {
       display: inline-flex;
       align-items: center;
@@ -1050,6 +1269,7 @@
       font-size: 11.5px;
       cursor: pointer;
     }
+
     .fluent-check input {
       accent-color: var(--accent-bright);
       cursor: pointer;
@@ -1065,6 +1285,7 @@
       background: var(--bg-control);
       border: 1px solid var(--border-control);
     }
+
     .swatch-box {
       width: 32px;
       height: 32px;
@@ -1073,16 +1294,19 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       flex-shrink: 0;
     }
+
     .swatch-meta {
       flex: 1;
       min-width: 0;
       font-family: var(--font-mono);
     }
+
     .swatch-meta strong {
       display: block;
       font-size: 12px;
       color: var(--text-primary);
     }
+
     .swatch-meta span {
       font-size: 10.5px;
       color: var(--text-secondary);
@@ -1106,10 +1330,12 @@
       white-space: nowrap;
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
+
     .badge-chip:hover {
       border-color: var(--accent-bright);
       transform: translateY(-1px);
     }
+
     .badge-chip.stamp-style {
       border-style: dashed;
       border-width: 1.5px;
@@ -1126,6 +1352,7 @@
       place-items: center;
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
+
     .emoji-chip:hover {
       border-color: var(--accent-bright);
       background: var(--bg-card-hover);
@@ -1140,6 +1367,7 @@
       max-height: 120px;
       overflow-y: auto;
     }
+
     .layer-row {
       display: flex;
       align-items: center;
@@ -1151,11 +1379,16 @@
       font-size: 11.5px;
       cursor: pointer;
     }
-    .layer-row:hover { border-color: rgba(255, 255, 255, 0.2); }
+
+    .layer-row:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
     .layer-row.active {
       border-color: var(--accent-bright);
       background: var(--accent-soft);
     }
+
     .layer-badge {
       font-family: var(--font-mono);
       font-size: 9.5px;
@@ -1184,6 +1417,7 @@
       flex-wrap: wrap;
       gap: 5px;
     }
+
     .ico-pill {
       display: inline-flex;
       align-items: center;
@@ -1197,7 +1431,10 @@
       color: var(--text-primary);
       cursor: pointer;
     }
-    .ico-pill input { accent-color: var(--accent-bright); }
+
+    .ico-pill input {
+      accent-color: var(--accent-bright);
+    }
 
     .export-action-row {
       display: grid;
@@ -1221,13 +1458,18 @@
       display: none;
       background: #09090b;
     }
-    .pixel-loupe.visible { display: block; }
+
+    .pixel-loupe.visible {
+      display: block;
+    }
+
     #loupeCanvas {
       width: 100%;
       height: 100%;
       display: block;
       image-rendering: pixelated;
     }
+
     .loupe-reticle {
       position: absolute;
       top: 50%;
@@ -1238,6 +1480,7 @@
       border: 1.5px solid #ffffff;
       box-shadow: 0 0 0 1px #000000;
     }
+
     .loupe-readout {
       position: absolute;
       bottom: 7px;
@@ -1254,6 +1497,7 @@
       align-items: center;
       gap: 4px;
     }
+
     .loupe-swatch {
       width: 8px;
       height: 8px;
@@ -1274,7 +1518,10 @@
       font-weight: 600;
       color: #ffffff;
     }
-    .drop-curtain.visible { display: grid; }
+
+    .drop-curtain.visible {
+      display: grid;
+    }
 
     .fluent-toast {
       position: fixed;
@@ -1297,6 +1544,7 @@
       pointer-events: none;
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
+
     .fluent-toast.show {
       opacity: 1;
       transform: translateY(0);
@@ -1304,19 +1552,57 @@
 
     /* Responsive layout fallback for tablets & phones (<= 860px) */
     @media (max-width: 980px) {
-      .status-pill { display: none; }
+      .status-pill {
+        display: none;
+      }
     }
+
     @media (max-width: 860px) {
-      html, body { height: auto; min-height: 100vh; overflow-y: auto; }
-      .command-bar { height: auto; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
-      .command-actions { flex-wrap: wrap; }
-      .workspace { flex-direction: column; height: auto; overflow: visible; }
-      .stage-viewport { height: 50vh; min-height: 300px; flex: none; }
-      .inspector-sidebar { width: 100%; height: auto; border-left: none; border-top: 1px solid var(--border-hairline); }
-      .inspector-body { overflow-y: visible; }
+
+      html,
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .command-bar {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .command-actions {
+        flex-wrap: wrap;
+      }
+
+      .workspace {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+
+      .stage-viewport {
+        height: 50vh;
+        min-height: 300px;
+        flex: none;
+      }
+
+      .inspector-sidebar {
+        width: 100%;
+        height: auto;
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .inspector-body {
+        overflow-y: visible;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Native Offscreen File Inputs -->
@@ -1345,10 +1631,11 @@
   <header class="command-bar">
     <div class="brand-cluster">
       <div class="app-emblem" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3"/>
-          <circle cx="8.5" cy="8.5" r="1.5"/>
-          <path d="M21 15l-5-5L5 21"/>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
         </svg>
       </div>
       <span class="app-title">WinImage Studio</span>
@@ -1360,8 +1647,9 @@
 
     <div class="command-actions">
       <label for="fileInput" class="f-btn f-btn-primary" role="button" tabindex="0">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
         </svg>
         <span>Open Image</span>
       </label>
@@ -1370,40 +1658,54 @@
 
       <!-- Quick Retouch & Eyedropper Tools -->
       <button type="button" id="btnTopEraser" class="f-btn" title="Eraser Tool (ยางลบ)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
-          <path d="M22 21H7"/><path d="m5 11 9 9"/>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+          <path d="M22 21H7" />
+          <path d="m5 11 9 9" />
         </svg>
         <span>Eraser</span>
       </button>
 
       <button type="button" id="btnTopStamp" class="f-btn" title="Clone Stamp Tool (โคลนแสตมป์ - Alt+Click to sample)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/>
-          <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 22h14" />
+          <path
+            d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z" />
+          <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13" />
         </svg>
         <span>Stamp</span>
       </button>
 
-      <button type="button" id="btnTopEyedropper" class="f-btn" title="Pixel Eyedropper Tool (ตัววัดสี - Esc to cancel)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+      <button type="button" id="btnTopEyedropper" class="f-btn"
+        title="Pixel Eyedropper Tool (ตัววัดสี - Esc to cancel)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 22 1-1h3l9-9" />
+          <path d="M3 21v-3l9-9" />
+          <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
         </svg>
         <span>Eyedropper</span>
       </button>
 
       <button type="button" id="btnTopUndo" class="f-btn" disabled title="Undo Retouch Stroke (Ctrl+Z)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7v6h6" />
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
         </svg>
         <span>Undo</span>
       </button>
 
       <div class="bar-divider"></div>
 
-      <button type="button" id="btnCompare" class="f-btn f-btn-compare" title="Hold to view original image (or hold \ key)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v18"/><rect x="3" y="5" width="18" height="14" rx="2"/>
+      <button type="button" id="btnCompare" class="f-btn f-btn-compare"
+        title="Hold to view original image (or hold \ key)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18" />
+          <rect x="3" y="5" width="18" height="14" rx="2" />
         </svg>
         <span>Hold: Before/After</span>
       </button>
@@ -1429,14 +1731,16 @@
       <!-- Welcome Empty State -->
       <div id="welcomeCard" class="welcome-card">
         <div class="welcome-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
         </div>
         <h2>WinImage Studio</h2>
-        <p>Lightweight Windows 11 offline image editor. Crop, resize for YouTube/X/TikTok, erase &amp; clone stamp, apply 18 filters, add text &amp; shapes, and export to PNG, JPG, WEBP, or multi-res ICO.</p>
+        <p>Lightweight Windows 11 offline image editor. Crop, resize for YouTube/X/TikTok, erase &amp; clone stamp,
+          apply 18 filters, add text &amp; shapes, and export to PNG, JPG, WEBP, or multi-res ICO.</p>
         <div class="welcome-actions">
           <label for="fileInput" class="f-btn f-btn-primary" role="button" tabindex="0">Select Image File</label>
           <button type="button" id="btnLoadSample" class="f-btn">Load Sample Image</button>
@@ -1485,8 +1789,10 @@
           <div id="angleHud" class="gz-angle-hud">0°</div>
           <div class="gz-rot-stem"></div>
           <div class="gz-rot-knob" data-gz="rotate" title="Drag to rotate (Hold Shift for 1° precision)">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
             </svg>
           </div>
           <div class="gz-corner gz-nw" data-gz="scale"></div>
@@ -1506,26 +1812,36 @@
       <div class="fluent-tabs">
         <div class="tab-track">
           <button type="button" class="tab-trigger active" data-tab="crop">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+              <path d="M18 22V8a2 2 0 0 0-2-2H2" />
             </svg>
             <span>Crop</span>
           </button>
           <button type="button" class="tab-trigger" data-tab="filters">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8l6.5 6.5"/>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18" />
+              <path d="M12 8l6.5 6.5" />
             </svg>
             <span>Filters</span>
           </button>
           <button type="button" class="tab-trigger" data-tab="retouch">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+              <path d="M22 21H7" />
             </svg>
             <span>Retouch</span>
           </button>
           <button type="button" class="tab-trigger" data-tab="elements">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
             </svg>
             <span>Elements</span>
           </button>
@@ -1549,7 +1865,8 @@
               <button type="button" class="f-btn f-btn-sm" data-ratio="0.5625">9:16</button>
               <button type="button" class="f-btn f-btn-sm" data-ratio="1.3333333">4:3</button>
               <button type="button" class="f-btn f-btn-sm" data-ratio="0.75">3:4</button>
-              <button type="button" class="f-btn f-btn-sm" data-ratio="3" style="grid-column: span 2;">3:1 Banner</button>
+              <button type="button" class="f-btn f-btn-sm" data-ratio="3" style="grid-column: span 2;">3:1
+                Banner</button>
             </div>
           </div>
 
@@ -1561,7 +1878,8 @@
               <button type="button" id="btnRotL" class="f-btn f-btn-sm">Rotate -90°</button>
               <button type="button" id="btnRotR" class="f-btn f-btn-sm">Rotate +90°</button>
               <button type="button" id="btnResetTransform" class="f-btn f-btn-sm">Reset</button>
-              <button type="button" id="btnFlipH" class="f-btn f-btn-sm" style="grid-column: span 2;">Flip Horizontal</button>
+              <button type="button" id="btnFlipH" class="f-btn f-btn-sm" style="grid-column: span 2;">Flip
+                Horizontal</button>
               <button type="button" id="btnFlipV" class="f-btn f-btn-sm">Flip Vertical</button>
             </div>
           </div>
@@ -1582,9 +1900,12 @@
                 <label for="outWidth">Width (px)</label>
                 <input type="number" id="outWidth" class="f-input" min="1" max="8192" value="1280" />
               </div>
-              <button type="button" id="btnLockAspect" class="f-btn active" title="Lock Output Aspect Ratio" style="height:29px; padding:0 9px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              <button type="button" id="btnLockAspect" class="f-btn active" title="Lock Output Aspect Ratio"
+                style="height:29px; padding:0 9px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </button>
               <div class="input-stack">
@@ -1604,7 +1925,8 @@
               <span>Filter Intensity</span>
               <div style="display:flex; align-items:center; gap:8px;">
                 <strong id="filterIntensityVal">100%</strong>
-                <button type="button" id="btnResetFilter" class="f-btn f-btn-sm" style="height:22px; padding:0 7px;">Reset</button>
+                <button type="button" id="btnResetFilter" class="f-btn f-btn-sm"
+                  style="height:22px; padding:0 7px;">Reset</button>
               </div>
             </div>
             <input type="range" id="filterIntensity" class="f-slider" min="0" max="100" value="100" />
@@ -1632,20 +1954,26 @@
             </div>
             <div class="grid-2">
               <button type="button" id="btnModeEraser" class="f-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+                  <path d="M22 21H7" />
                 </svg>
                 <span>Eraser (ยางลบ)</span>
               </button>
               <button type="button" id="btnModeStamp" class="f-btn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/>
-                  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 22h14" />
+                  <path
+                    d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z" />
+                  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13" />
                 </svg>
                 <span>Stamp (โคลนแสตมป์)</span>
               </button>
             </div>
-            <button type="button" id="btnExitRetouch" class="f-btn f-btn-sm hidden">Exit Retouch Mode (Return to Crop/Select)</button>
+            <button type="button" id="btnExitRetouch" class="f-btn f-btn-sm hidden">Exit Retouch Mode (Return to
+              Crop/Select)</button>
           </div>
 
           <!-- Brush Settings Card (Size, Softness, Opacity) -->
@@ -1662,13 +1990,15 @@
                 <strong id="brushSizeBadge">32 px</strong>
               </div>
               <div class="numeric-stepper">
-                <button type="button" id="btnBrushDec" class="f-btn f-btn-sm" title="Decrease Brush Size (-2px)">−</button>
+                <button type="button" id="btnBrushDec" class="f-btn f-btn-sm"
+                  title="Decrease Brush Size (-2px)">−</button>
                 <input type="range" id="brushSizeSlider" class="f-slider" min="2" max="150" value="32" />
                 <div class="unit-input-wrap">
                   <input type="number" id="brushSizeInput" class="f-input" min="2" max="150" value="32" />
                   <span>px</span>
                 </div>
-                <button type="button" id="btnBrushInc" class="f-btn f-btn-sm" title="Increase Brush Size (+2px)">+</button>
+                <button type="button" id="btnBrushInc" class="f-btn f-btn-sm"
+                  title="Increase Brush Size (+2px)">+</button>
               </div>
             </div>
 
@@ -1704,13 +2034,21 @@
               <span>Paint Over Color</span>
               <div class="color-group">
                 <input type="color" id="eraserColor" class="f-color" value="#ffffff" />
-                <button type="button" class="mini-pipette" data-pick="eraserColor" title="Sample paint-over color from image">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                <button type="button" class="mini-pipette" data-pick="eraserColor"
+                  title="Sample paint-over color from image">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 22 1-1h3l9-9" />
+                    <path d="M3 21v-3l9-9" />
+                    <path
+                      d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                  </svg>
                 </button>
               </div>
             </div>
             <div class="retouch-hint">
-              <strong>Transparent</strong> punches clean alpha transparency (ideal for stickers, logos &amp; .ICO icons). <strong>Paint Color</strong> paints smoothly over blemishes using your chosen color.
+              <strong>Transparent</strong> punches clean alpha transparency (ideal for stickers, logos &amp; .ICO
+              icons). <strong>Paint Color</strong> paints smoothly over blemishes using your chosen color.
             </div>
           </div>
 
@@ -1721,17 +2059,24 @@
               <span id="stampSrcReadout" class="f-card-meta">Not Set</span>
             </div>
             <button type="button" id="btnSetStampSrc" class="f-btn f-btn-primary f-btn-sm">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <line x1="3" y1="12" x2="21" y2="12" />
               </svg>
               <span>Set Source Point (⊕)</span>
             </button>
             <div class="grid-2">
-              <button type="button" id="btnStampAligned" class="f-btn f-btn-sm active" title="Source tracks pointer offset across strokes">Aligned</button>
-              <button type="button" id="btnStampFixed" class="f-btn f-btn-sm" title="Stamps repeatedly from the pinned source spot">Fixed Point</button>
+              <button type="button" id="btnStampAligned" class="f-btn f-btn-sm active"
+                title="Source tracks pointer offset across strokes">Aligned</button>
+              <button type="button" id="btnStampFixed" class="f-btn f-btn-sm"
+                title="Stamps repeatedly from the pinned source spot">Fixed Point</button>
             </div>
             <div class="retouch-hint">
-              Tap <strong>Set Source Point (⊕)</strong> (or <kbd class="kbd">Alt</kbd> + <strong>Click</strong> on PC) and tap anywhere on the image to place the target reticle (<strong style="color:var(--accent-bright)">⊕</strong>), then drag to clone pixels smoothly.
+              Tap <strong>Set Source Point (⊕)</strong> (or <kbd class="kbd">Alt</kbd> + <strong>Click</strong> on PC)
+              and tap anywhere on the image to place the target reticle (<strong
+                style="color:var(--accent-bright)">⊕</strong>), then drag to clone pixels smoothly.
             </div>
           </div>
 
@@ -1743,7 +2088,8 @@
             </div>
             <div class="grid-2">
               <button type="button" id="btnPanelUndo" class="f-btn f-btn-sm" disabled>Undo Stroke (Ctrl+Z)</button>
-              <button type="button" id="btnResetRetouch" class="f-btn f-btn-sm f-btn-danger" disabled>Reset All Retouch</button>
+              <button type="button" id="btnResetRetouch" class="f-btn f-btn-sm f-btn-danger" disabled>Reset All
+                Retouch</button>
             </div>
           </div>
         </div>
@@ -1762,7 +2108,8 @@
               <button type="button" class="f-btn f-btn-sm" data-addshape="rect">+ Rectangle</button>
               <button type="button" class="f-btn f-btn-sm" data-addshape="circle">+ Circle</button>
               <button type="button" class="f-btn f-btn-sm" data-addshape="triangle">+ Triangle</button>
-              <label for="stickerInput" class="f-btn f-btn-sm" style="grid-column: span 2;" role="button" tabindex="0">+ Import PNG Logo</label>
+              <label for="stickerInput" class="f-btn f-btn-sm" style="grid-column: span 2;" role="button" tabindex="0">+
+                Import PNG Logo</label>
             </div>
           </div>
 
@@ -1772,7 +2119,8 @@
               <span id="selectedTypeLabel" class="f-card-title">Selected Layer</span>
               <div style="display:flex; gap:4px;">
                 <button type="button" id="btnMoveForward" class="f-btn f-btn-sm" title="Bring Forward">Forward</button>
-                <button type="button" id="btnMoveBackward" class="f-btn f-btn-sm" title="Send Backward">Backward</button>
+                <button type="button" id="btnMoveBackward" class="f-btn f-btn-sm"
+                  title="Send Backward">Backward</button>
               </div>
             </div>
 
@@ -1792,13 +2140,15 @@
                   <strong id="fontSizeBadge">56 px</strong>
                 </div>
                 <div class="numeric-stepper">
-                  <button type="button" id="btnFontDec" class="f-btn f-btn-sm" title="Decrease Font Size (-2px)">−</button>
+                  <button type="button" id="btnFontDec" class="f-btn f-btn-sm"
+                    title="Decrease Font Size (-2px)">−</button>
                   <input type="range" id="fontSizeSlider" class="f-slider" min="12" max="240" value="56" />
                   <div class="unit-input-wrap">
                     <input type="number" id="fontSizeInput" class="f-input" min="12" max="240" value="56" />
                     <span>px</span>
                   </div>
-                  <button type="button" id="btnFontInc" class="f-btn f-btn-sm" title="Increase Font Size (+2px)">+</button>
+                  <button type="button" id="btnFontInc" class="f-btn f-btn-sm"
+                    title="Increase Font Size (+2px)">+</button>
                 </div>
               </div>
 
@@ -1814,8 +2164,10 @@
                   <option value="Georgia">Georgia</option>
                   <option value="Consolas">Consolas</option>
                 </select>
-                <button type="button" id="btnTxtBold" class="f-btn f-btn-sm" style="font-weight:800; width:28px; padding:0;" title="Bold">B</button>
-                <button type="button" id="btnTxtItalic" class="f-btn f-btn-sm" style="font-style:italic; width:28px; padding:0;" title="Italic">I</button>
+                <button type="button" id="btnTxtBold" class="f-btn f-btn-sm"
+                  style="font-weight:800; width:28px; padding:0;" title="Bold">B</button>
+                <button type="button" id="btnTxtItalic" class="f-btn f-btn-sm"
+                  style="font-style:italic; width:28px; padding:0;" title="Italic">I</button>
                 <div class="segmented-pill">
                   <button type="button" class="f-btn" data-align="left" title="Align Left">L</button>
                   <button type="button" class="f-btn active" data-align="center" title="Align Center">C</button>
@@ -1829,7 +2181,13 @@
                 <div class="color-group">
                   <input type="color" id="txtColor" class="f-color" value="#ffffff" />
                   <button type="button" class="mini-pipette" data-pick="txtColor" title="Sample text color from image">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2 22 1-1h3l9-9" />
+                      <path d="M3 21v-3l9-9" />
+                      <path
+                        d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -1839,8 +2197,15 @@
                 <span>Outline (<strong id="txtStrokeLabel" style="color:var(--text-primary)">3</strong>px)</span>
                 <div class="color-group">
                   <input type="color" id="txtStrokeColor" class="f-color" value="#000000" />
-                  <button type="button" class="mini-pipette" data-pick="txtStrokeColor" title="Sample outline color from image">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                  <button type="button" class="mini-pipette" data-pick="txtStrokeColor"
+                    title="Sample outline color from image">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2 22 1-1h3l9-9" />
+                      <path d="M3 21v-3l9-9" />
+                      <path
+                        d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -1855,7 +2220,13 @@
                 <div class="color-group">
                   <input type="color" id="txtBgColor" class="f-color" value="#0d0f13" />
                   <button type="button" class="mini-pipette" data-pick="txtBgColor" title="Sample background box color">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2 22 1-1h3l9-9" />
+                      <path d="M3 21v-3l9-9" />
+                      <path
+                        d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -1885,7 +2256,13 @@
                 <div class="color-group">
                   <input type="color" id="shpFillColor" class="f-color" value="#0ea5e9" />
                   <button type="button" class="mini-pipette" data-pick="shpFillColor" title="Sample fill color">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2 22 1-1h3l9-9" />
+                      <path d="M3 21v-3l9-9" />
+                      <path
+                        d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -1899,7 +2276,13 @@
                 <div class="color-group">
                   <input type="color" id="shpBorderColor" class="f-color" value="#ffffff" />
                   <button type="button" class="mini-pipette" data-pick="shpBorderColor" title="Sample border color">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2 22 1-1h3l9-9" />
+                      <path d="M3 21v-3l9-9" />
+                      <path
+                        d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -1915,7 +2298,8 @@
             </div>
 
             <!-- ROTATION CONTROLS (ALL ELEMENT TYPES) -->
-            <div style="display:flex; flex-direction:column; gap:6px; padding-top:4px; border-top:1px solid var(--border-hairline);">
+            <div
+              style="display:flex; flex-direction:column; gap:6px; padding-top:4px; border-top:1px solid var(--border-hairline);">
               <div class="slider-label-row">
                 <span>Rotation Angle</span>
                 <div class="unit-input-wrap" style="width:66px;">
@@ -2005,14 +2389,19 @@
 
         <div class="export-action-row">
           <button type="button" id="btnCopyClipboard" class="f-btn" title="Copy rendered image to Windows Clipboard">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
             <span>Copy</span>
           </button>
           <button type="button" id="btnSaveImage" class="f-btn f-btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
             <span>Save File</span>
           </button>
@@ -2164,7 +2553,7 @@
         ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch (_) {}
+        try { document.execCommand('copy'); } catch (_) { }
         document.body.removeChild(ta);
       }
 
@@ -3269,7 +3658,7 @@
 
       function safeSetPointerCapture(target, pointerId) {
         if (target && typeof target.setPointerCapture === 'function') {
-          try { target.setPointerCapture(pointerId); } catch (_) {}
+          try { target.setPointerCapture(pointerId); } catch (_) { }
         }
       }
 
@@ -3345,13 +3734,13 @@
 
           const cropHandles = [
             { handle: 'nw', x: x1, y: y1 },
-            { handle: 'n',  x: xm, y: y1 },
+            { handle: 'n', x: xm, y: y1 },
             { handle: 'ne', x: x2, y: y1 },
-            { handle: 'e',  x: x2, y: ym },
+            { handle: 'e', x: x2, y: ym },
             { handle: 'se', x: x2, y: y2 },
-            { handle: 's',  x: xm, y: y2 },
+            { handle: 's', x: xm, y: y2 },
             { handle: 'sw', x: x1, y: y2 },
-            { handle: 'w',  x: x1, y: ym }
+            { handle: 'w', x: x1, y: ym }
           ];
           let best = null;
           let bestDist = hitRadius;
@@ -4451,4 +4840,5 @@
     })();
   </script>
 </body>
+
 </html>
