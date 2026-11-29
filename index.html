@@ -16,6 +16,9 @@
   <meta property="og:description"
     content="Fast client-side Windows 11 Fluent image editor with crop presets, 18 filters, retouch eraser &amp; clone stamp, shapes, text, and multi-resolution .ICO export." />
   <meta property="og:type" content="website" />
+  <meta name="google-adsense-account" content="ca-pub-0228406001412653" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0228406001412653"
+    crossorigin="anonymous"></script>
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23141417'/%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='url(%23g)'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M6 24l6.5-6.5 4.2 4.2 3.3-3.3L26 24H6z' fill='%23ffffff' fill-opacity='0.92'/%3E%3C/svg%3E" />
   <style>
@@ -423,8 +426,46 @@
     .workspace {
       display: flex;
       width: 100%;
-      height: calc(100vh - 50px);
+      height: calc(100vh - 50px - var(--ad-footer-h, 0px));
       overflow: hidden;
+    }
+
+    /* Bottom AdSense Banner Footer */
+    :root {
+      --ad-footer-h: 100px;
+    }
+
+    .ad-footer {
+      position: relative;
+      height: var(--ad-footer-h);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      background: #101319;
+      border-top: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .ad-footer-label {
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary, #8b93a7);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .ad-footer ins.adsbygoogle {
+      display: inline-block;
+      width: 100%;
+      max-width: 970px;
+      min-width: 300px;
+      height: 90px;
     }
 
     /* Dot-Grid Studio Stage */
@@ -2408,6 +2449,21 @@
       </footer>
     </aside>
   </main>
+
+  <!-- ==================================================================
+       FOOTER — GOOGLE ADSENSE BANNER (same publisher as SETVIZ)
+       ================================================================== -->
+  <footer class="ad-footer" aria-label="Advertisement">
+    <span class="ad-footer-label">Advertisement</span>
+    <ins class="adsbygoogle"
+      data-ad-client="ca-pub-0228406001412653"
+      data-ad-slot="6990110322"
+      data-ad-format="horizontal"
+      data-full-width-responsive="false"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </footer>
 
   <div id="fluentToast" class="fluent-toast"></div>
 
