@@ -1697,7 +1697,7 @@
       <div class="bar-divider"></div>
 
       <!-- Quick Retouch & Eyedropper Tools -->
-      <button type="button" id="btnTopEraser" class="f-btn" title="Eraser Tool (ยางลบ)">
+      <button type="button" id="btnTopEraser" class="f-btn" title="Eraser Tool">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
@@ -1707,7 +1707,7 @@
         <span>Eraser</span>
       </button>
 
-      <button type="button" id="btnTopStamp" class="f-btn" title="Clone Stamp Tool (โคลนแสตมป์ - Alt+Click to sample)">
+      <button type="button" id="btnTopStamp" class="f-btn" title="Clone Stamp Tool (Alt+Click to sample)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 22h14" />
@@ -1719,7 +1719,7 @@
       </button>
 
       <button type="button" id="btnTopEyedropper" class="f-btn"
-        title="Pixel Eyedropper Tool (ตัววัดสี - Esc to cancel)">
+        title="Pixel Eyedropper Tool (Esc to cancel)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="m2 22 1-1h3l9-9" />
@@ -1983,7 +1983,7 @@
         </div>
 
         <!-- ================================================================
-             TAB 3: RETOUCH (ERASER ยางลบ & CLONE STAMP โคลนแสตมป์)
+             TAB 3: RETOUCH (ERASER & CLONE STAMP)
              ================================================================ -->
         <div id="pane-retouch" class="tab-pane">
           <!-- Mode Switcher Card -->
@@ -1999,7 +1999,7 @@
                   <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
                   <path d="M22 21H7" />
                 </svg>
-                <span>Eraser (ยางลบ)</span>
+                <span>Eraser</span>
               </button>
               <button type="button" id="btnModeStamp" class="f-btn">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -2009,7 +2009,7 @@
                     d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z" />
                   <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13" />
                 </svg>
-                <span>Stamp (โคลนแสตมป์)</span>
+                <span>Clone Stamp</span>
               </button>
             </div>
             <button type="button" id="btnExitRetouch" class="f-btn f-btn-sm hidden">Exit Retouch Mode (Return to
@@ -2064,11 +2064,11 @@
           <!-- Eraser Mode Options Card -->
           <div id="eraserOptionsCard" class="f-card">
             <div class="f-card-header">
-              <span class="f-card-title">Eraser Mode (โหมดยางลบ)</span>
+              <span class="f-card-title">Eraser Mode</span>
             </div>
             <div class="grid-2">
               <button type="button" id="btnEraserAlpha" class="f-btn f-btn-sm active">Transparent (PNG/ICO)</button>
-              <button type="button" id="btnEraserPaint" class="f-btn f-btn-sm">Paint Color (แต้มสีทับ)</button>
+              <button type="button" id="btnEraserPaint" class="f-btn f-btn-sm">Paint Color</button>
             </div>
             <div id="eraserColorRow" class="prop-line hidden">
               <span>Paint Over Color</span>
@@ -2095,7 +2095,7 @@
           <!-- Clone Stamp Options Card -->
           <div id="stampOptionsCard" class="f-card hidden">
             <div class="f-card-header">
-              <span class="f-card-title">Clone Stamp (โคลนแสตมป์)</span>
+              <span class="f-card-title">Clone Stamp</span>
               <span id="stampSrcReadout" class="f-card-meta">Not Set</span>
             </div>
             <button type="button" id="btnSetStampSrc" class="f-btn f-btn-primary f-btn-sm">
