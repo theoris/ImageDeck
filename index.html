@@ -1590,6 +1590,814 @@
       transform: translateY(0);
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       9. TOP-LEVEL MODE SWITCHER & VIDEO-TO-MP4 STUDIO WORKSPACE
+       ========================================================================== */
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 9px;
+      background: rgba(11, 13, 18, 0.78);
+      border: 1px solid var(--border-control);
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mode-tab.active {
+      color: #ffffff;
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.18);
+    }
+
+    .mode-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent-bright);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .v-header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .v-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border-control);
+      background: var(--bg-control);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .v-badge-privacy {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+
+    .v-badge-loading {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+    }
+
+    .v-badge-ready {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .v-badge-error {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .v-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .v-dot-loading {
+      background: #fbbf24;
+      animation: vPulse 1.4s ease-in-out infinite;
+    }
+
+    .v-dot-ready {
+      background: #34d399;
+    }
+
+    .v-dot-error {
+      background: #f87171;
+    }
+
+    @keyframes vPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+
+    .video-workspace {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 50px - var(--ad-footer-h, 0px));
+      overflow-y: auto;
+      background-color: #0b0d11;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      user-select: text;
+    }
+
+    .v-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .v-error-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(127, 29, 29, 0.42);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+    }
+
+    .v-error-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #fecaca;
+    }
+
+    .v-error-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fee2e2;
+    }
+
+    .v-error-detail {
+      font-size: 11.5px;
+      color: rgba(254, 202, 202, 0.85);
+      margin-top: 2px;
+    }
+
+    .v-top-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .v-dropzone {
+      min-height: 280px;
+      border-radius: var(--radius-lg);
+      border: 2px dashed rgba(255, 255, 255, 0.16);
+      background: rgba(20, 23, 31, 0.88);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      outline: none;
+    }
+
+    .v-dropzone:hover,
+    .v-dropzone:focus-visible {
+      border-color: var(--accent-bright);
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    .v-dropzone.v-dragover {
+      border-color: var(--accent-bright);
+      background: rgba(14, 165, 233, 0.14);
+      transform: scale(1.01);
+    }
+
+    .v-drop-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      color: var(--accent-bright);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .v-drop-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .v-drop-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-width: 420px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .v-format-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .v-fmt-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-control);
+    }
+
+    .v-fmt-pill.primary {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .v-panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-hairline);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .v-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .v-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .v-panel-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .v-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .v-preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .v-preset-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .v-preset-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: var(--bg-card-hover);
+    }
+
+    .v-preset-card.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.11);
+    }
+
+    .v-preset-card input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent-bright);
+      cursor: pointer;
+    }
+
+    .v-preset-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .v-preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .v-preset-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .v-preset-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .v-preset-card.selected .v-preset-badge {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+
+    .v-preset-badge.copy {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .v-preset-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .v-select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-control);
+      border: 1px solid var(--border-control);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .v-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .v-select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .v-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .v-actions .f-btn {
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      justify-content: center;
+    }
+
+    .v-progress-card {
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .v-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .v-progress-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .v-spinner-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .v-spin {
+      animation: vSpin 1s linear infinite;
+    }
+
+    @keyframes vSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .v-progress-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-align: right;
+    }
+
+    .v-stat-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .v-stat-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .v-stat-pct {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent-bright);
+    }
+
+    .v-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-control);
+      overflow: hidden;
+    }
+
+    .v-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8, #34d399);
+      background-size: 200% 100%;
+      transition: width 0.25s ease;
+    }
+
+    .v-log-drawer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 10px;
+    }
+
+    .v-log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .v-log-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .v-log-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    .v-chevron {
+      transition: transform 0.18s ease;
+    }
+
+    .v-chevron.open {
+      transform: rotate(90deg);
+    }
+
+    .v-terminal {
+      margin-top: 10px;
+      width: 100%;
+      height: 165px;
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      background: #07090d;
+      border: 1px solid var(--border-control);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #6ee7b7;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .v-queue-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .v-queue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .v-queue-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .v-queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v-queue-item {
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-hairline);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .v-queue-item.converting {
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .v-queue-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .v-ext-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-control);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .v-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .v-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .v-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 380px;
+    }
+
+    .v-item-meta {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .v-item-error {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(127, 29, 29, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      font-size: 11.5px;
+    }
+
+    .v-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .v-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-control);
+    }
+
+    .v-status-queued { background: var(--bg-card); color: var(--text-secondary); }
+    .v-status-converting { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.4); color: var(--accent-bright); }
+    .v-status-completed { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .v-status-cancelled { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+    .v-status-error { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .v-btn-success {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .v-btn-success:hover {
+      background: #10b981;
+    }
+
+    .v-engine-footer-note {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Video Preview Modal */
+    .v-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .v-modal {
+      width: 100%;
+      max-width: 880px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-control);
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .v-modal-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .v-modal-video-wrap {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 68vh;
+    }
+
+    .v-modal-video-wrap video {
+      width: 100%;
+      max-height: 68vh;
+      outline: none;
+    }
+
+    .v-modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .v-toast-container {
+      position: fixed;
+      bottom: 112px;
+      right: 16px;
+      z-index: 995;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .v-toast {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-control);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-card);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .v-toast.success { border-color: rgba(16, 185, 129, 0.45); background: rgba(6, 78, 59, 0.94); color: #d1fae5; }
+    .v-toast.warning { border-color: rgba(245, 158, 11, 0.45); background: rgba(120, 53, 15, 0.94); color: #fef3c7; }
+    .v-toast.error { border-color: rgba(239, 68, 68, 0.45); background: rgba(127, 29, 29, 0.94); color: #fee2e2; }
+
     /* Responsive layout fallback for tablets & phones (<= 860px) */
     @media (max-width: 980px) {
       .status-pill {
@@ -1639,6 +2447,19 @@
       .inspector-body {
         overflow-y: visible;
       }
+
+      .video-workspace {
+        height: auto;
+        overflow-y: visible;
+      }
+
+      .v-top-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .v-container {
+        padding: 14px 12px 20px;
+      }
     }
   </style>
 </head>
@@ -1679,13 +2500,35 @@
         </svg>
       </div>
       <span class="app-title">WinImage Studio</span>
+
+      <nav class="mode-switcher" aria-label="Workspace Mode">
+        <button type="button" class="mode-tab active" data-mode="image" id="modeTabImage">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Image Editor</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="video" id="modeTabVideo">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+          </svg>
+          <span>Video → MP4</span>
+          <span class="mode-badge">FFmpeg</span>
+        </button>
+      </nav>
+
       <div class="status-pill" id="statusPill" title="Current image and live output resolution">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">No image loaded</span>
       </div>
     </div>
 
-    <div class="command-actions">
+    <div class="command-actions" id="imageCommandActions">
       <label for="fileInput" class="f-btn f-btn-primary" role="button" tabindex="0">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -1718,8 +2561,7 @@
         <span>Stamp</span>
       </button>
 
-      <button type="button" id="btnTopEyedropper" class="f-btn"
-        title="Pixel Eyedropper Tool (Esc to cancel)">
+      <button type="button" id="btnTopEyedropper" class="f-btn" title="Pixel Eyedropper Tool (Esc to cancel)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
           stroke-linecap="round" stroke-linejoin="round">
           <path d="m2 22 1-1h3l9-9" />
@@ -1760,12 +2602,26 @@
 
       <button type="button" id="btnResetAll" class="f-btn f-btn-danger" title="Reset all edits">Reset</button>
     </div>
+
+    <div class="v-header-badges hidden" id="videoCommandActions">
+      <div class="v-badge v-badge-privacy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>100% Local Processing • No Server Upload</span>
+      </div>
+      <div id="v-engine-badge" class="v-badge v-badge-loading">
+        <span id="v-engine-dot" class="v-dot v-dot-loading"></span>
+        <span id="v-engine-status-text">FFmpeg.wasm Ready on Demand</span>
+      </div>
+    </div>
   </header>
 
   <!-- ========================================================================
        MAIN WORKSPACE (STAGE + 360px INSPECTOR SIDEBAR)
        ======================================================================== -->
-  <main class="workspace">
+  <main class="workspace" id="imageWorkspace">
     <!-- Left Studio Stage -->
     <section id="stageViewport" class="stage-viewport">
       <!-- Welcome Empty State -->
@@ -2450,22 +3306,300 @@
     </aside>
   </main>
 
+  <!-- ========================================================================
+       TAB 2 WORKSPACE: VIDEO TO MP4 CONVERTER (FFMPEG.WASM)
+       ======================================================================== -->
+  <section class="workspace video-workspace hidden" id="videoWorkspace" aria-label="Video to MP4 Converter">
+    <div class="v-container">
+
+      <!-- Engine Error Banner (Hidden by default) -->
+      <div id="v-engine-error-banner" class="v-error-banner hidden">
+        <div class="v-error-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="flex-shrink:0; margin-top:2px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div>
+            <div class="v-error-title">Unable to load FFmpeg conversion engine</div>
+            <div id="v-engine-error-detail" class="v-error-detail">Please check your internet connection to download the WebAssembly engine on first use.</div>
+          </div>
+        </div>
+        <button type="button" id="v-btn-retry-engine" class="f-btn f-btn-danger">Retry Engine</button>
+      </div>
+
+      <!-- Top Grid: Dropzone + Encoding Settings -->
+      <div class="v-top-grid">
+
+        <!-- Left: Drag & Drop Upload Zone -->
+        <div id="v-drop-zone" class="v-dropzone" tabindex="0" role="button" aria-label="Drag and drop video files here">
+          <input
+            id="v-file-input"
+            type="file"
+            multiple
+            accept=".avi,.mkv,.mov,.wmv,.flv,.webm,.mpg,.mpeg,video/x-msvideo,video/x-matroska,video/quicktime,video/x-ms-wmv"
+            class="offscreen-input"
+          />
+
+          <div class="v-drop-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+
+          <h2 class="v-drop-title">Drop video files here, or click to browse</h2>
+          <p class="v-drop-sub">
+            Supports batch queue with multiple files and unlimited conversions. All processing runs locally inside your browser memory.
+          </p>
+
+          <div class="v-format-pills">
+            <span class="v-fmt-pill primary">.AVI</span>
+            <span class="v-fmt-pill">.MKV</span>
+            <span class="v-fmt-pill">.MOV</span>
+            <span class="v-fmt-pill">.WMV</span>
+            <span class="v-fmt-pill">.FLV</span>
+            <span class="v-fmt-pill">.WEBM</span>
+          </div>
+
+          <span class="f-btn f-btn-primary" style="padding: 8px 18px; font-size: 13px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Select Video Files</span>
+          </span>
+        </div>
+
+        <!-- Right: Encoding Settings Panel -->
+        <div class="v-panel">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="v-panel-header">
+              <div class="v-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>Encoding Settings</span>
+              </div>
+              <span class="v-panel-tag">MP4 / H.264</span>
+            </div>
+
+            <!-- Quality Preset -->
+            <div>
+              <div class="v-field-label">
+                <span>Quality Preset</span>
+              </div>
+              <div id="v-preset-options" class="v-preset-list">
+                <label class="v-preset-card selected">
+                  <input type="radio" name="v-preset" value="standard" checked />
+                  <div class="v-preset-body">
+                    <div class="v-preset-top">
+                      <span class="v-preset-name">Standard (Recommended)</span>
+                      <span class="v-preset-badge">Balanced</span>
+                    </div>
+                    <div class="v-preset-meta">H.264 (libx264) • CRF 23 • ultrafast • AAC 128k</div>
+                  </div>
+                </label>
+
+                <label class="v-preset-card">
+                  <input type="radio" name="v-preset" value="high" />
+                  <div class="v-preset-body">
+                    <div class="v-preset-top">
+                      <span class="v-preset-name">High Quality</span>
+                      <span class="v-preset-badge">Visually Lossless</span>
+                    </div>
+                    <div class="v-preset-meta">H.264 • CRF 18 • preset fast • AAC 192k</div>
+                  </div>
+                </label>
+
+                <label class="v-preset-card">
+                  <input type="radio" name="v-preset" value="small" />
+                  <div class="v-preset-body">
+                    <div class="v-preset-top">
+                      <span class="v-preset-name">Small Size</span>
+                      <span class="v-preset-badge">Compact</span>
+                    </div>
+                    <div class="v-preset-meta">H.264 • CRF 28 • ultrafast • AAC 96k</div>
+                  </div>
+                </label>
+
+                <label class="v-preset-card">
+                  <input type="radio" name="v-preset" value="copy" />
+                  <div class="v-preset-body">
+                    <div class="v-preset-top">
+                      <span class="v-preset-name">Stream Copy (Remux Only)</span>
+                      <span class="v-preset-badge copy">-c copy</span>
+                    </div>
+                    <div class="v-preset-meta" style="font-family:var(--font-ui);">Fastest, no re-encoding (requires MP4-compatible codec)</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Resolution Selector -->
+            <div>
+              <div class="v-field-label">
+                <label for="v-resolution-select">Video Resolution</label>
+                <span id="v-resolution-note" style="font-size:11px; color:var(--text-muted);">Auto-preserve aspect ratio</span>
+              </div>
+              <select id="v-resolution-select" class="v-select">
+                <option value="original">Original Resolution</option>
+                <option value="1080">1080p (Full HD - 1920×1080)</option>
+                <option value="720">720p (HD - 1280×720)</option>
+                <option value="480">480p (SD - 854×480)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="v-actions">
+            <button type="button" id="v-btn-start-convert" class="f-btn f-btn-primary" style="flex:1;" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="v-btn-start-label">Convert to MP4</span>
+            </button>
+
+            <button type="button" id="v-btn-cancel-convert" class="f-btn f-btn-danger hidden">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              <span>Cancel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Conversion Progress Card -->
+      <section id="v-progress-section" class="v-progress-card hidden">
+        <div class="v-progress-top">
+          <div class="v-progress-left">
+            <div id="v-progress-spinner" class="v-spinner-box">
+              <svg class="v-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle opacity="0.25" cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="v-batch-counter-badge" class="v-preset-badge" style="background:var(--accent-soft); color:var(--accent-bright);">File 1 / 1</span>
+                <h3 id="v-active-file-title" style="font-size:13.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Preparing...</h3>
+              </div>
+              <p id="v-active-stage-text" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Loading file into FFmpeg memory...</p>
+            </div>
+          </div>
+
+          <div class="v-progress-stats">
+            <div>
+              <div class="v-stat-label">Elapsed</div>
+              <div id="v-elapsed-timer" class="v-stat-val">00:00</div>
+            </div>
+            <div>
+              <div class="v-stat-label">Progress</div>
+              <div id="v-progress-percent" class="v-stat-pct">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-progress-track">
+          <div id="v-progress-bar-fill" class="v-progress-fill"></div>
+        </div>
+
+        <div class="v-log-drawer">
+          <div class="v-log-header">
+            <button type="button" id="v-btn-toggle-logs" class="v-log-toggle">
+              <svg id="v-log-chevron" class="v-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              <span>FFmpeg Terminal Logs</span>
+              <span id="v-log-line-count" class="v-preset-badge">0 lines</span>
+            </button>
+            <button type="button" id="v-btn-copy-logs" class="f-btn f-btn-sm">Copy Logs</button>
+          </div>
+
+          <div id="v-terminal-log-wrapper" class="hidden">
+            <pre id="v-terminal-logs" class="v-terminal">Ready for FFmpeg.wasm commands...</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- File Queue & Results Section -->
+      <section id="v-queue-section" class="v-queue-section hidden">
+        <div class="v-queue-header">
+          <div class="v-queue-title-wrap">
+            <h2 style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Video Queue</h2>
+            <span id="v-queue-count-badge" class="v-status-pill v-status-queued">0 files</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" id="v-btn-download-all" class="f-btn f-btn-sm v-btn-success hidden">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download All</span>
+            </button>
+            <button type="button" id="v-btn-reset-all" class="f-btn f-btn-sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Clear Queue</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="v-queue-list" class="v-queue-list"></div>
+      </section>
+
+      <!-- Subtle Engine Info Bar -->
+      <div class="v-engine-footer-note">
+        <span>Powered by FFmpeg.wasm v0.12 (Single-Thread WebAssembly Engine)</span>
+        <span>Supports .AVI, .MKV, .MOV, .WMV, .FLV, .WEBM → .MP4 (H.264 + AAC)</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================================================================
        FOOTER — GOOGLE ADSENSE BANNER (same publisher as SETVIZ)
        ================================================================== -->
   <footer class="ad-footer" aria-label="Advertisement">
     <span class="ad-footer-label">Advertisement</span>
-    <ins class="adsbygoogle"
-      data-ad-client="ca-pub-0228406001412653"
-      data-ad-slot="6990110322"
-      data-ad-format="horizontal"
-      data-full-width-responsive="false"></ins>
+    <ins class="adsbygoogle" data-ad-client="ca-pub-0228406001412653" data-ad-slot="6990110322"
+      data-ad-format="horizontal" data-full-width-responsive="false"></ins>
     <script>
       (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
   </footer>
 
   <div id="fluentToast" class="fluent-toast"></div>
+
+  <!-- Video Preview Modal -->
+  <div id="v-preview-modal" class="v-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="v-preview-modal-title">
+    <div class="v-modal">
+      <div class="v-modal-header">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span class="v-status-pill v-status-completed">MP4 PREVIEW</span>
+          <h3 id="v-preview-modal-title" style="font-size:13.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Video Preview</h3>
+        </div>
+        <button type="button" id="v-btn-close-preview" class="f-btn f-btn-sm" aria-label="Close preview">✕</button>
+      </div>
+      <div class="v-modal-video-wrap">
+        <video id="v-preview-video-player" controls playsinline></video>
+      </div>
+      <div class="v-modal-footer">
+        <div id="v-preview-modal-meta" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary);"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="v-btn-modal-close-secondary" class="f-btn">Close</button>
+          <a id="v-btn-modal-download" href="#" download="video.mp4" class="f-btn v-btn-success">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download MP4</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Toast Container -->
+  <div id="v-toast-container" class="v-toast-container"></div>
 
   <script>
     (() => {
@@ -4490,15 +5624,23 @@
 
         $('btnLoadSample').onclick = loadSampleImage;
 
-        // Window Drag & Drop and Clipboard Paste
-        window.addEventListener('dragover', e => { e.preventDefault(); $('dropCurtain').classList.add('visible'); });
-        window.addEventListener('dragleave', e => { if (!e.relatedTarget) $('dropCurtain').classList.remove('visible'); });
+        // Window Drag & Drop and Clipboard Paste (only active in Image Editor mode)
+        window.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (window.__winStudioMode === 'video') return;
+          $('dropCurtain').classList.add('visible');
+        });
+        window.addEventListener('dragleave', e => {
+          if (!e.relatedTarget) $('dropCurtain').classList.remove('visible');
+        });
         window.addEventListener('drop', e => {
           e.preventDefault();
           $('dropCurtain').classList.remove('visible');
+          if (window.__winStudioMode === 'video') return;
           if (e.dataTransfer.files[0]) loadImageFromFile(e.dataTransfer.files[0]);
         });
         window.addEventListener('paste', e => {
+          if (window.__winStudioMode === 'video') return;
           const items = e.clipboardData && e.clipboardData.items;
           if (!items) return;
           for (const item of items) {
@@ -4851,6 +5993,7 @@
 
         // Keyboard Shortcuts
         window.addEventListener('keydown', e => {
+          if (window.__winStudioMode === 'video') return;
           const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
 
           // Ctrl+Z Undo Retouch Stroke
@@ -4892,6 +6035,1125 @@
       buildStaticUI();
       bindEvents();
       syncExportUI();
+    })();
+  </script>
+
+  <!-- ======================================================================
+       MODE SWITCHER & VIDEO-TO-MP4 CONVERTER (FFMPEG.WASM)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      window.__winStudioMode = 'image';
+
+      const modeTabImage = document.getElementById('modeTabImage');
+      const modeTabVideo = document.getElementById('modeTabVideo');
+      const imageWorkspace = document.getElementById('imageWorkspace');
+      const videoWorkspace = document.getElementById('videoWorkspace');
+      const imageCommandActions = document.getElementById('imageCommandActions');
+      const videoCommandActions = document.getElementById('videoCommandActions');
+      const statusPill = document.getElementById('statusPill');
+
+      let engineInitializedOnce = false;
+
+      function switchStudioMode(mode) {
+        window.__winStudioMode = mode;
+        const isVideo = mode === 'video';
+
+        modeTabImage.classList.toggle('active', !isVideo);
+        modeTabVideo.classList.toggle('active', isVideo);
+
+        imageWorkspace.classList.toggle('hidden', isVideo);
+        videoWorkspace.classList.toggle('hidden', !isVideo);
+
+        imageCommandActions.classList.toggle('hidden', isVideo);
+        videoCommandActions.classList.toggle('hidden', !isVideo);
+        if (statusPill) statusPill.classList.toggle('hidden', isVideo);
+
+        if (isVideo && !engineInitializedOnce) {
+          engineInitializedOnce = true;
+          initFFmpegEngine();
+        }
+      }
+
+      modeTabImage.addEventListener('click', () => switchStudioMode('image'));
+      modeTabVideo.addEventListener('click', () => switchStudioMode('video'));
+
+      // ==========================================
+      // 1. STATE & CONFIGURATION
+      // ==========================================
+      const CORE_MIRRORS = [
+        {
+          label: 'jsDelivr CDN',
+          jsUrl: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js',
+          wasmUrl: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm'
+        },
+        {
+          label: 'unpkg CDN',
+          jsUrl: 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js',
+          wasmUrl: 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm'
+        }
+      ];
+
+      const PRESETS = {
+        standard: {
+          label: 'Standard (Recommended)',
+          args: ['-c:v', 'libx264', '-crf', '23', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'],
+          reencode: true
+        },
+        high: {
+          label: 'High Quality',
+          args: ['-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'],
+          reencode: true
+        },
+        small: {
+          label: 'Small Size',
+          args: ['-c:v', 'libx264', '-crf', '28', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart'],
+          reencode: true
+        },
+        copy: {
+          label: 'Stream Copy (Remux Only)',
+          args: ['-c', 'copy', '-movflags', '+faststart'],
+          reencode: false
+        }
+      };
+
+      const vState = {
+        ffmpeg: null,
+        engineReady: false,
+        engineLoading: false,
+        isConverting: false,
+        cancelRequested: false,
+        queue: [],
+        logs: [],
+        logsExpanded: false,
+        timerInterval: null,
+        startTimeMs: 0,
+        currentDurationSec: 0,
+        currentJobId: null
+      };
+
+      let cachedCoreAssets = null;
+
+      // ==========================================
+      // 2. DOM ELEMENTS
+      // ==========================================
+      const el = {
+        engineBadge: document.getElementById('v-engine-badge'),
+        engineDot: document.getElementById('v-engine-dot'),
+        engineStatusText: document.getElementById('v-engine-status-text'),
+        engineErrorBanner: document.getElementById('v-engine-error-banner'),
+        engineErrorDetail: document.getElementById('v-engine-error-detail'),
+        btnRetryEngine: document.getElementById('v-btn-retry-engine'),
+
+        dropZone: document.getElementById('v-drop-zone'),
+        fileInput: document.getElementById('v-file-input'),
+
+        presetOptions: document.getElementById('v-preset-options'),
+        resolutionSelect: document.getElementById('v-resolution-select'),
+        resolutionNote: document.getElementById('v-resolution-note'),
+
+        btnStartConvert: document.getElementById('v-btn-start-convert'),
+        btnStartLabel: document.getElementById('v-btn-start-label'),
+        btnCancelConvert: document.getElementById('v-btn-cancel-convert'),
+
+        progressSection: document.getElementById('v-progress-section'),
+        progressSpinner: document.getElementById('v-progress-spinner'),
+        batchCounterBadge: document.getElementById('v-batch-counter-badge'),
+        activeFileTitle: document.getElementById('v-active-file-title'),
+        activeStageText: document.getElementById('v-active-stage-text'),
+        elapsedTimer: document.getElementById('v-elapsed-timer'),
+        progressPercent: document.getElementById('v-progress-percent'),
+        progressBarFill: document.getElementById('v-progress-bar-fill'),
+
+        btnToggleLogs: document.getElementById('v-btn-toggle-logs'),
+        logChevron: document.getElementById('v-log-chevron'),
+        logLineCount: document.getElementById('v-log-line-count'),
+        btnCopyLogs: document.getElementById('v-btn-copy-logs'),
+        terminalLogWrapper: document.getElementById('v-terminal-log-wrapper'),
+        terminalLogs: document.getElementById('v-terminal-logs'),
+
+        queueSection: document.getElementById('v-queue-section'),
+        queueCountBadge: document.getElementById('v-queue-count-badge'),
+        queueList: document.getElementById('v-queue-list'),
+        btnDownloadAll: document.getElementById('v-btn-download-all'),
+        btnResetAll: document.getElementById('v-btn-reset-all'),
+
+        previewModal: document.getElementById('v-preview-modal'),
+        previewModalTitle: document.getElementById('v-preview-modal-title'),
+        previewVideoPlayer: document.getElementById('v-preview-video-player'),
+        previewModalMeta: document.getElementById('v-preview-modal-meta'),
+        btnClosePreview: document.getElementById('v-btn-close-preview'),
+        btnModalCloseSecondary: document.getElementById('v-btn-modal-close-secondary'),
+        btnModalDownload: document.getElementById('v-btn-modal-download'),
+
+        toastContainer: document.getElementById('v-toast-container')
+      };
+
+      // ==========================================
+      // 3. UTILITY HELPERS
+      // ==========================================
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+        const val = bytes / Math.pow(1024, i);
+        return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(2)} ${units[i]}`;
+      }
+
+      function formatDuration(totalSec) {
+        const sec = Math.max(0, Math.floor(totalSec || 0));
+        const hrs = Math.floor(sec / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        const remSec = sec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(remSec)}` : `${pad(mins)}:${pad(remSec)}`;
+      }
+
+      function parseFFmpegTimestamp(ts) {
+        if (!ts) return 0;
+        const parts = ts.split(':');
+        if (parts.length !== 3) return 0;
+        return (parseFloat(parts[0]) || 0) * 3600 + (parseFloat(parts[1]) || 0) * 60 + (parseFloat(parts[2]) || 0);
+      }
+
+      function getExtension(filename) {
+        const idx = filename.lastIndexOf('.');
+        return idx > 0 ? filename.slice(idx + 1).toLowerCase() : '';
+      }
+
+      function getBaseNameWithoutExt(filename) {
+        const idx = filename.lastIndexOf('.');
+        return idx > 0 ? filename.slice(0, idx) : filename;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showVideoToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `v-toast ${type}`;
+        toast.textContent = message;
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        el.toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateY(0)';
+        });
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 260);
+        }, 3400);
+      }
+
+      // ==========================================
+      // 4. FFMPEG.WASM STANDALONE ENGINE LOADER
+      // ==========================================
+      const INLINE_WORKER_CODE = `
+        let core = null;
+        self.onmessage = async function (e) {
+          const msg = e.data || {};
+          const { id, type, payload } = msg;
+          try {
+            if (type === 'INIT') {
+              const { coreJsText, wasmBuffer } = payload;
+              const getFactory = new Function(
+                coreJsText + '\\nreturn typeof createFFmpegCore !== "undefined" ? createFFmpegCore : (typeof self !== "undefined" ? self.createFFmpegCore : undefined);'
+              );
+              const createCore = getFactory();
+              if (typeof createCore !== 'function') {
+                throw new Error('createFFmpegCore factory not found in engine bundle');
+              }
+              core = await createCore({
+                wasmBinary: new Uint8Array(wasmBuffer)
+              });
+              if (typeof core.setLogger === 'function') {
+                core.setLogger(function (entry) {
+                  if (entry && entry.message) {
+                    self.postMessage({ type: 'LOG', message: entry.message });
+                  }
+                });
+              }
+              if (typeof core.setProgress === 'function') {
+                core.setProgress(function (p) {
+                  if (p) {
+                    self.postMessage({ type: 'PROGRESS', progress: p.progress, time: p.time });
+                  }
+                });
+              }
+              self.postMessage({ id, type: 'RESULT', result: true });
+            } else if (type === 'WRITE_FILE') {
+              if (!core) throw new Error('FFmpeg core is not initialized');
+              core.FS.writeFile(payload.path, new Uint8Array(payload.data));
+              self.postMessage({ id, type: 'RESULT', result: true });
+            } else if (type === 'EXEC') {
+              if (!core) throw new Error('FFmpeg core is not initialized');
+              const exitCode = core.exec.apply(core, payload.args);
+              if (typeof core.reset === 'function') {
+                try { core.reset(); } catch (_) {}
+              }
+              self.postMessage({ id, type: 'RESULT', result: exitCode });
+            } else if (type === 'READ_FILE') {
+              if (!core) throw new Error('FFmpeg core is not initialized');
+              const raw = core.FS.readFile(payload.path);
+              const copyBuffer = new Uint8Array(raw).buffer;
+              self.postMessage({ id, type: 'RESULT', result: copyBuffer }, [copyBuffer]);
+            } else if (type === 'DELETE_FILE') {
+              if (core) {
+                try { core.FS.unlink(payload.path); } catch (_) {}
+              }
+              self.postMessage({ id, type: 'RESULT', result: true });
+            }
+          } catch (err) {
+            self.postMessage({
+              id,
+              type: 'ERROR',
+              error: err && err.message ? err.message : String(err)
+            });
+          }
+        };
+      `;
+
+      function setEngineUIState(status, text) {
+        if (status === 'loading') {
+          el.engineBadge.className = 'v-badge v-badge-loading';
+          el.engineDot.className = 'v-dot v-dot-loading';
+          el.engineStatusText.textContent = text || 'Loading FFmpeg.wasm...';
+          el.engineErrorBanner.classList.add('hidden');
+        } else if (status === 'ready') {
+          el.engineBadge.className = 'v-badge v-badge-ready';
+          el.engineDot.className = 'v-dot v-dot-ready';
+          el.engineStatusText.textContent = text || 'FFmpeg.wasm Ready (100% In-Browser)';
+          el.engineErrorBanner.classList.add('hidden');
+        } else if (status === 'error') {
+          el.engineBadge.className = 'v-badge v-badge-error';
+          el.engineDot.className = 'v-dot v-dot-error';
+          el.engineStatusText.textContent = 'Engine Error';
+          el.engineErrorBanner.classList.remove('hidden');
+          if (text) el.engineErrorDetail.textContent = text;
+        }
+      }
+
+      function appendLog(line) {
+        if (!line) return;
+        vState.logs.push(line);
+        if (vState.logs.length > 500) vState.logs.shift();
+        el.logLineCount.textContent = `${vState.logs.length} lines`;
+        if (vState.logsExpanded) {
+          el.terminalLogs.textContent = vState.logs.join('\n');
+          el.terminalLogs.scrollTop = el.terminalLogs.scrollHeight;
+        }
+
+        const durMatch = line.match(/Duration:\s*(\d{2}:\d{2}:\d{2}\.\d+)/);
+        if (durMatch) {
+          const parsedDur = parseFFmpegTimestamp(durMatch[1]);
+          if (parsedDur > 0) vState.currentDurationSec = parsedDur;
+        }
+
+        const timeMatch = line.match(/time=(\d{2}:\d{2}:\d{2}\.\d+)/);
+        if (timeMatch && vState.currentDurationSec > 0 && vState.isConverting) {
+          const currentSec = parseFFmpegTimestamp(timeMatch[1]);
+          const pct = Math.min(99, Math.max(1, Math.round((currentSec / vState.currentDurationSec) * 100)));
+          updateJobProgress(pct);
+        }
+      }
+
+      function handleCoreProgressEvent(progress, time) {
+        if (!vState.isConverting) return;
+        let pct = 0;
+        if (typeof progress === 'number' && progress > 0 && progress <= 1) {
+          pct = Math.round(progress * 100);
+        } else if (typeof time === 'number' && time > 0 && vState.currentDurationSec > 0) {
+          const sec = time / 1000000;
+          pct = Math.round((sec / vState.currentDurationSec) * 100);
+        }
+        if (pct > 0) {
+          updateJobProgress(Math.min(99, Math.max(1, pct)));
+        }
+      }
+
+      async function fetchBufferWithProgress(url, onProgress, timeoutMs = 35000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(url, { signal: controller.signal, cache: 'force-cache' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} (${url})`);
+          }
+          const contentLength = parseInt(response.headers.get('content-length') || '0', 10);
+          if (!response.body || !response.body.getReader) {
+            const buf = await response.arrayBuffer();
+            if (onProgress) onProgress(100);
+            return buf;
+          }
+
+          const reader = response.body.getReader();
+          const chunks = [];
+          let received = 0;
+          const estimatedTotal = contentLength > 0 ? contentLength : 32100000;
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.byteLength;
+            if (onProgress) {
+              const pct = Math.min(99, Math.round((received / estimatedTotal) * 100));
+              onProgress(pct);
+            }
+          }
+
+          const fullBuffer = new Uint8Array(received);
+          let offset = 0;
+          for (const chunk of chunks) {
+            fullBuffer.set(chunk, offset);
+            offset += chunk.byteLength;
+          }
+          if (onProgress) onProgress(100);
+          return fullBuffer.buffer;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function createWorkerEngine(assets) {
+        const blob = new Blob([INLINE_WORKER_CODE], { type: 'application/javascript' });
+        const workerUrl = URL.createObjectURL(blob);
+        const worker = new Worker(workerUrl);
+        URL.revokeObjectURL(workerUrl);
+
+        let msgSeq = 0;
+        const pending = new Map();
+
+        worker.onmessage = (e) => {
+          const { id, type, result, error, message, progress, time } = e.data || {};
+          if (type === 'LOG') {
+            appendLog(message);
+            return;
+          }
+          if (type === 'PROGRESS') {
+            handleCoreProgressEvent(progress, time);
+            return;
+          }
+          if (id && pending.has(id)) {
+            const { resolve, reject } = pending.get(id);
+            pending.delete(id);
+            if (type === 'ERROR') {
+              reject(new Error(error || 'Worker execution error'));
+            } else {
+              resolve(result);
+            }
+          }
+        };
+
+        worker.onerror = (err) => {
+          const errorObj = new Error(err && err.message ? err.message : 'Web Worker crash');
+          pending.forEach(({ reject }) => reject(errorObj));
+          pending.clear();
+        };
+
+        function sendCommand(type, payload, transferables = [], timeoutMs = 0) {
+          return new Promise((resolve, reject) => {
+            const id = ++msgSeq;
+            let timeoutHandle = null;
+            if (timeoutMs > 0) {
+              timeoutHandle = setTimeout(() => {
+                if (pending.has(id)) {
+                  pending.delete(id);
+                  reject(new Error('Worker initialization timeout'));
+                }
+              }, timeoutMs);
+            }
+            pending.set(id, {
+              resolve: (val) => {
+                if (timeoutHandle) clearTimeout(timeoutHandle);
+                resolve(val);
+              },
+              reject: (err) => {
+                if (timeoutHandle) clearTimeout(timeoutHandle);
+                reject(err);
+              }
+            });
+            worker.postMessage({ id, type, payload }, transferables);
+          });
+        }
+
+        const wasmCopy = assets.wasmBuffer.slice(0);
+        await sendCommand(
+          'INIT',
+          { coreJsText: assets.coreJsText, wasmBuffer: wasmCopy },
+          [wasmCopy],
+          15000
+        );
+
+        return {
+          mode: 'worker',
+          writeFile: async (path, uint8Data) => {
+            const copy = uint8Data.buffer.slice(0);
+            await sendCommand('WRITE_FILE', { path, data: copy }, [copy]);
+          },
+          exec: async (args) => {
+            return await sendCommand('EXEC', { args });
+          },
+          readFile: async (path) => {
+            const arrayBuf = await sendCommand('READ_FILE', { path });
+            return new Uint8Array(arrayBuf);
+          },
+          deleteFile: async (path) => {
+            await sendCommand('DELETE_FILE', { path });
+          },
+          terminate: () => {
+            pending.clear();
+            worker.terminate();
+          }
+        };
+      }
+
+      async function createMainThreadFallbackEngine(assets) {
+        const getFactory = new Function(
+          assets.coreJsText + '\nreturn typeof createFFmpegCore !== "undefined" ? createFFmpegCore : window.createFFmpegCore;'
+        );
+        const createCore = getFactory();
+        if (typeof createCore !== 'function') {
+          throw new Error('createFFmpegCore factory not found');
+        }
+        const core = await createCore({
+          wasmBinary: new Uint8Array(assets.wasmBuffer.slice(0))
+        });
+        if (typeof core.setLogger === 'function') {
+          core.setLogger((entry) => {
+            if (entry && entry.message) appendLog(entry.message);
+          });
+        }
+        if (typeof core.setProgress === 'function') {
+          core.setProgress((p) => {
+            if (p) handleCoreProgressEvent(p.progress, p.time);
+          });
+        }
+
+        return {
+          mode: 'main-thread',
+          writeFile: async (path, uint8Data) => {
+            core.FS.writeFile(path, uint8Data);
+          },
+          exec: async (args) => {
+            const exitCode = core.exec(...args);
+            if (typeof core.reset === 'function') {
+              try { core.reset(); } catch (_) {}
+            }
+            return exitCode;
+          },
+          readFile: async (path) => {
+            const raw = core.FS.readFile(path);
+            return new Uint8Array(raw);
+          },
+          deleteFile: async (path) => {
+            try { core.FS.unlink(path); } catch (_) {}
+          },
+          terminate: () => {}
+        };
+      }
+
+      async function initFFmpegEngine() {
+        if (vState.engineLoading) return;
+        vState.engineLoading = true;
+        vState.engineReady = false;
+        setEngineUIState('loading', 'Preparing FFmpeg.wasm...');
+        updateActionButtons();
+
+        try {
+          if (!cachedCoreAssets) {
+            let lastFetchError = null;
+            for (const mirror of CORE_MIRRORS) {
+              try {
+                appendLog(`Downloading FFmpeg Core from ${mirror.label}...`);
+                setEngineUIState('loading', `Downloading engine (${mirror.label})...`);
+
+                const jsBuf = await fetchBufferWithProgress(mirror.jsUrl, null, 20000);
+                const coreJsText = new TextDecoder('utf-8').decode(jsBuf);
+
+                const wasmBuffer = await fetchBufferWithProgress(
+                  mirror.wasmUrl,
+                  (pct) => {
+                    setEngineUIState('loading', `Downloading FFmpeg (${pct}%)...`);
+                  },
+                  45000
+                );
+
+                cachedCoreAssets = { coreJsText, wasmBuffer };
+                appendLog(`✓ Engine downloaded (${formatBytes(wasmBuffer.byteLength)})`);
+                break;
+              } catch (mirrorErr) {
+                lastFetchError = mirrorErr;
+                appendLog(`⚠ Download from ${mirror.label} failed: ${mirrorErr.message || mirrorErr}`);
+              }
+            }
+
+            if (!cachedCoreAssets) {
+              throw lastFetchError || new Error('Unable to download FFmpeg WebAssembly from CDN. Please check your internet connection.');
+            }
+          }
+
+          setEngineUIState('loading', 'Initializing WebAssembly runtime...');
+          let engineInstance = null;
+
+          try {
+            engineInstance = await createWorkerEngine(cachedCoreAssets);
+            appendLog('✓ FFmpeg Web Worker initialized');
+          } catch (workerErr) {
+            appendLog(`⚠ Web Worker restricted (${workerErr.message}) — switching to main-thread fallback...`);
+            engineInstance = await createMainThreadFallbackEngine(cachedCoreAssets);
+            appendLog('✓ FFmpeg Engine initialized (main-thread mode)');
+          }
+
+          vState.ffmpeg = engineInstance;
+          vState.engineReady = true;
+          vState.engineLoading = false;
+          setEngineUIState('ready', 'FFmpeg.wasm Ready (100% In-Browser)');
+          updateActionButtons();
+        } catch (err) {
+          console.error('FFmpeg load error:', err);
+          vState.engineLoading = false;
+          vState.engineReady = false;
+          setEngineUIState(
+            'error',
+            `Engine load failed: ${err.message || err} (Check your internet connection or temporarily disable AdBlock/Firewall and click Retry)`
+          );
+          updateActionButtons();
+        }
+      }
+
+      // ==========================================
+      // 5. FILE UPLOAD & QUEUE MANAGEMENT
+      // ==========================================
+      function addFilesToQueue(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        const allowedExts = ['avi', 'mkv', 'mov', 'wmv', 'flv', 'webm', 'mpg', 'mpeg'];
+        let addedCount = 0;
+
+        files.forEach((file) => {
+          const ext = getExtension(file.name);
+          const isVideoMime = file.type && file.type.startsWith('video/');
+          if (!allowedExts.includes(ext) && !isVideoMime) {
+            showVideoToast(`Skipped "${file.name}" — unsupported file format`, 'warning');
+            return;
+          }
+
+          const baseName = getBaseNameWithoutExt(file.name);
+          const item = {
+            id: `vjob_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            file,
+            name: file.name,
+            ext: (ext || 'VID').toUpperCase(),
+            size: file.size,
+            status: 'queued',
+            progress: 0,
+            outputUrl: null,
+            outputSize: 0,
+            outputName: `${baseName}.mp4`,
+            errorMsg: ''
+          };
+
+          vState.queue.push(item);
+          addedCount++;
+        });
+
+        if (addedCount > 0) {
+          showVideoToast(`Added ${addedCount} video file${addedCount > 1 ? 's' : ''} to queue`, 'success');
+          renderQueue();
+          updateActionButtons();
+        }
+      }
+
+      function removeQueueItem(id) {
+        const idx = vState.queue.findIndex((item) => item.id === id);
+        if (idx === -1) return;
+        const item = vState.queue[idx];
+        if (item.status === 'converting') return;
+        if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+        vState.queue.splice(idx, 1);
+        renderQueue();
+        updateActionButtons();
+      }
+
+      function resetAllQueue() {
+        if (vState.isConverting) return;
+        vState.queue.forEach((item) => {
+          if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+        });
+        vState.queue = [];
+        vState.logs = [];
+        el.terminalLogs.textContent = 'Ready for FFmpeg.wasm commands...';
+        el.logLineCount.textContent = '0 lines';
+        el.progressSection.classList.add('hidden');
+        renderQueue();
+        updateActionButtons();
+        showVideoToast('Video queue cleared', 'info');
+      }
+
+      function updateActionButtons() {
+        const pendingCount = vState.queue.filter((i) => i.status === 'queued' || i.status === 'cancelled' || i.status === 'error').length;
+        const completedItems = vState.queue.filter((i) => i.status === 'completed' && i.outputUrl);
+
+        if (vState.isConverting) {
+          el.btnStartConvert.disabled = true;
+          el.btnStartLabel.textContent = 'Converting...';
+          el.btnCancelConvert.classList.remove('hidden');
+          el.btnResetAll.disabled = true;
+        } else {
+          el.btnCancelConvert.classList.add('hidden');
+          el.btnResetAll.disabled = false;
+
+          if (!vState.engineReady) {
+            el.btnStartConvert.disabled = true;
+            el.btnStartLabel.textContent = vState.engineLoading ? 'Loading Engine...' : 'Engine Unavailable';
+          } else if (pendingCount === 0) {
+            el.btnStartConvert.disabled = true;
+            el.btnStartLabel.textContent = vState.queue.length > 0 ? 'All Files Converted' : 'Convert to MP4';
+          } else {
+            el.btnStartConvert.disabled = false;
+            el.btnStartLabel.textContent = pendingCount > 1
+              ? `Convert All (${pendingCount} files)`
+              : 'Convert to MP4';
+          }
+        }
+
+        if (completedItems.length > 1 && !vState.isConverting) {
+          el.btnDownloadAll.classList.remove('hidden');
+        } else {
+          el.btnDownloadAll.classList.add('hidden');
+        }
+      }
+
+      function renderQueue() {
+        if (vState.queue.length === 0) {
+          el.queueSection.classList.add('hidden');
+          el.queueList.innerHTML = '';
+          return;
+        }
+
+        el.queueSection.classList.remove('hidden');
+        el.queueCountBadge.textContent = `${vState.queue.length} file${vState.queue.length > 1 ? 's' : ''}`;
+
+        el.queueList.innerHTML = vState.queue.map((item) => {
+          let statusBadge = '';
+          if (item.status === 'queued') {
+            statusBadge = `<span class="v-status-pill v-status-queued">Queued</span>`;
+          } else if (item.status === 'converting') {
+            statusBadge = `<span class="v-status-pill v-status-converting">Converting ${item.progress}%</span>`;
+          } else if (item.status === 'completed') {
+            statusBadge = `<span class="v-status-pill v-status-completed">✓ Completed</span>`;
+          } else if (item.status === 'cancelled') {
+            statusBadge = `<span class="v-status-pill v-status-cancelled">Cancelled</span>`;
+          } else if (item.status === 'error') {
+            statusBadge = `<span class="v-status-pill v-status-error">Error</span>`;
+          }
+
+          let sizeComparisonHtml = `<span>${formatBytes(item.size)}</span>`;
+          if (item.status === 'completed' && item.outputSize > 0) {
+            const diffPct = ((item.outputSize - item.size) / item.size) * 100;
+            const sign = diffPct > 0 ? '+' : '';
+            const badgeCls = diffPct <= 0 ? 'v-status-completed' : 'v-status-cancelled';
+            sizeComparisonHtml = `
+              <span style="text-decoration:line-through; opacity:0.7;">${formatBytes(item.size)}</span>
+              <span>→</span>
+              <strong style="color:var(--text-primary);">${formatBytes(item.outputSize)}</strong>
+              <span class="v-status-pill ${badgeCls}" style="padding:1px 6px; font-size:10px;">${sign}${diffPct.toFixed(1)}%</span>
+            `;
+          }
+
+          let actionsHtml = '';
+          if (item.status === 'completed' && item.outputUrl) {
+            actionsHtml = `
+              <button type="button" data-action="preview" data-id="${item.id}" class="f-btn f-btn-sm">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Preview</span>
+              </button>
+              <a href="${item.outputUrl}" download="${escapeHtml(item.outputName)}" class="f-btn f-btn-sm v-btn-success">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download MP4</span>
+              </a>
+            `;
+          }
+
+          if (item.status !== 'converting') {
+            actionsHtml += `
+              <button type="button" data-action="remove" data-id="${item.id}" title="Remove from queue" class="f-btn f-btn-sm f-btn-danger">
+                Remove
+              </button>
+            `;
+          }
+
+          const errorNoteHtml = item.status === 'error' && item.errorMsg
+            ? `<div class="v-item-error">${escapeHtml(item.errorMsg)}</div>`
+            : '';
+
+          return `
+            <div class="v-queue-item ${item.status === 'converting' ? 'converting' : ''}">
+              <div class="v-queue-item-left">
+                <div class="v-ext-box">${escapeHtml(item.ext)}</div>
+                <div class="v-item-info">
+                  <div class="v-item-top">
+                    <span class="v-item-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="v-item-meta">${sizeComparisonHtml}</div>
+                  ${errorNoteHtml}
+                </div>
+              </div>
+              <div class="v-item-actions">${actionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==========================================
+      // 6. BATCH CONVERSION ENGINE EXECUTION
+      // ==========================================
+      function updateJobProgress(pct) {
+        el.progressPercent.textContent = `${pct}%`;
+        el.progressBarFill.style.width = `${pct}%`;
+        if (vState.currentJobId) {
+          const job = vState.queue.find((j) => j.id === vState.currentJobId);
+          if (job && job.progress !== pct) {
+            job.progress = pct;
+            renderQueue();
+          }
+        }
+      }
+
+      function startElapsedTimer() {
+        stopElapsedTimer();
+        vState.startTimeMs = Date.now();
+        el.elapsedTimer.textContent = '00:00';
+        vState.timerInterval = setInterval(() => {
+          const elapsedSec = (Date.now() - vState.startTimeMs) / 1000;
+          el.elapsedTimer.textContent = formatDuration(elapsedSec);
+        }, 500);
+      }
+
+      function stopElapsedTimer() {
+        if (vState.timerInterval) {
+          clearInterval(vState.timerInterval);
+          vState.timerInterval = null;
+        }
+      }
+
+      function getSelectedPresetKey() {
+        const checked = document.querySelector('input[name="v-preset"]:checked');
+        return checked ? checked.value : 'standard';
+      }
+
+      function buildFFmpegArgs(inputVirtualName, outputVirtualName) {
+        const presetKey = getSelectedPresetKey();
+        const preset = PRESETS[presetKey] || PRESETS.standard;
+        const resolutionVal = el.resolutionSelect.value;
+
+        const args = ['-i', inputVirtualName];
+        if (preset.reencode && resolutionVal !== 'original') {
+          args.push('-vf', `scale=-2:${resolutionVal}`);
+        }
+        args.push(...preset.args, outputVirtualName);
+        return { args, presetKey };
+      }
+
+      async function runBatchConversion() {
+        if (vState.isConverting || !vState.engineReady || !vState.ffmpeg) return;
+
+        const jobsToRun = vState.queue.filter((item) => item.status === 'queued' || item.status === 'cancelled' || item.status === 'error');
+        if (jobsToRun.length === 0) return;
+
+        vState.isConverting = true;
+        vState.cancelRequested = false;
+        updateActionButtons();
+
+        el.progressSection.classList.remove('hidden');
+        el.progressSpinner.classList.remove('hidden');
+        startElapsedTimer();
+
+        for (let i = 0; i < jobsToRun.length; i++) {
+          if (vState.cancelRequested) break;
+
+          const job = jobsToRun[i];
+          vState.currentJobId = job.id;
+          vState.currentDurationSec = 0;
+          job.status = 'converting';
+          job.progress = 0;
+          job.errorMsg = '';
+
+          el.batchCounterBadge.textContent = `File ${i + 1} / ${jobsToRun.length}`;
+          el.activeFileTitle.textContent = job.name;
+          el.activeStageText.textContent = 'Loading video into WebAssembly memory...';
+          updateJobProgress(0);
+          renderQueue();
+
+          const safeExt = job.ext.toLowerCase() || 'avi';
+          const virtualIn = `input_${i}.${safeExt}`;
+          const virtualOut = `output_${i}.mp4`;
+
+          try {
+            appendLog(`\n========== Converting [${i + 1}/${jobsToRun.length}]: ${job.name} ==========`);
+            const fileBuffer = await job.file.arrayBuffer();
+            const fileData = new Uint8Array(fileBuffer);
+            await vState.ffmpeg.writeFile(virtualIn, fileData);
+
+            if (vState.cancelRequested) throw new Error('CANCELLED_BY_USER');
+
+            const { args, presetKey } = buildFFmpegArgs(virtualIn, virtualOut);
+            appendLog(`Command: ffmpeg ${args.join(' ')}`);
+            el.activeStageText.textContent = 'Encoding video to MP4 (H.264 / AAC)...';
+
+            const exitCode = await vState.ffmpeg.exec(args);
+
+            if (vState.cancelRequested) throw new Error('CANCELLED_BY_USER');
+
+            if (exitCode !== 0) {
+              if (presetKey === 'copy') {
+                throw new Error('Stream Copy is not compatible with this source codec. Please switch to "Standard (Recommended)" and try again.');
+              }
+              throw new Error(`FFmpeg exited with error code (${exitCode}). Check Terminal Logs for details.`);
+            }
+
+            el.activeStageText.textContent = 'Finalizing MP4 output...';
+            const outputData = await vState.ffmpeg.readFile(virtualOut);
+            const mp4Blob = new Blob([outputData.buffer], { type: 'video/mp4' });
+            const mp4Url = URL.createObjectURL(mp4Blob);
+
+            if (job.outputUrl) URL.revokeObjectURL(job.outputUrl);
+            job.outputUrl = mp4Url;
+            job.outputSize = mp4Blob.size;
+            job.progress = 100;
+            job.status = 'completed';
+
+            try {
+              await vState.ffmpeg.deleteFile(virtualIn);
+              await vState.ffmpeg.deleteFile(virtualOut);
+            } catch (_) {}
+
+            appendLog(`✓ Conversion completed: ${job.outputName} (${formatBytes(job.outputSize)})`);
+          } catch (err) {
+            if (vState.cancelRequested || (err && err.message === 'CANCELLED_BY_USER')) {
+              job.status = 'cancelled';
+              job.progress = 0;
+              appendLog(`⚠ Conversion cancelled: ${job.name}`);
+              break;
+            } else {
+              console.error('Conversion failed:', err);
+              job.status = 'error';
+              job.errorMsg = err.message || 'An error occurred during conversion';
+              appendLog(`✖ Error: ${job.errorMsg}`);
+            }
+          }
+
+          renderQueue();
+        }
+
+        stopElapsedTimer();
+        vState.isConverting = false;
+        vState.currentJobId = null;
+
+        if (vState.cancelRequested) {
+          el.activeStageText.textContent = 'Conversion cancelled. Resetting engine...';
+          el.progressSpinner.classList.add('hidden');
+          showVideoToast('Conversion cancelled', 'warning');
+          try { vState.ffmpeg.terminate(); } catch (_) {}
+          vState.ffmpeg = null;
+          await initFFmpegEngine();
+        } else {
+          el.progressPercent.textContent = '100%';
+          el.progressBarFill.style.width = '100%';
+          el.progressSpinner.classList.add('hidden');
+          el.activeStageText.textContent = 'All conversions completed!';
+          showVideoToast('Video conversion to MP4 complete!', 'success');
+        }
+
+        renderQueue();
+        updateActionButtons();
+      }
+
+      function cancelActiveConversion() {
+        if (!vState.isConverting) return;
+        vState.cancelRequested = true;
+        el.btnCancelConvert.disabled = true;
+        el.activeStageText.textContent = 'Cancelling conversion...';
+        try {
+          if (vState.ffmpeg) vState.ffmpeg.terminate();
+        } catch (err) {
+          console.warn('Terminate warning:', err);
+        }
+      }
+
+      // ==========================================
+      // 7. VIDEO PREVIEW MODAL & BATCH DOWNLOAD
+      // ==========================================
+      function openPreviewModal(jobId) {
+        const job = vState.queue.find((j) => j.id === jobId);
+        if (!job || !job.outputUrl) return;
+
+        el.previewModalTitle.textContent = job.outputName;
+        el.previewVideoPlayer.src = job.outputUrl;
+        el.previewModalMeta.textContent = `MP4 Size: ${formatBytes(job.outputSize)} (Original: ${formatBytes(job.size)})`;
+        el.btnModalDownload.href = job.outputUrl;
+        el.btnModalDownload.setAttribute('download', job.outputName);
+
+        el.previewModal.classList.remove('hidden');
+        el.previewVideoPlayer.play().catch(() => {});
+      }
+
+      function closePreviewModal() {
+        el.previewVideoPlayer.pause();
+        el.previewVideoPlayer.removeAttribute('src');
+        el.previewVideoPlayer.load();
+        el.previewModal.classList.add('hidden');
+      }
+
+      function downloadAllCompleted() {
+        const completed = vState.queue.filter((j) => j.status === 'completed' && j.outputUrl);
+        if (!completed.length) return;
+
+        completed.forEach((job, index) => {
+          setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = job.outputUrl;
+            a.download = job.outputName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, index * 350);
+        });
+        showVideoToast(`Downloading ${completed.length} MP4 files...`, 'success');
+      }
+
+      // ==========================================
+      // 8. EVENT LISTENERS
+      // ==========================================
+      el.dropZone.addEventListener('click', () => el.fileInput.click());
+      el.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        addFilesToQueue(e.target.files);
+        el.fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evtName) => {
+        el.dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.add('v-dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evtName) => {
+        el.dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.remove('v-dragover');
+        });
+      });
+
+      el.dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          addFilesToQueue(e.dataTransfer.files);
+        }
+      });
+
+      el.presetOptions.addEventListener('change', (e) => {
+        const selectedVal = e.target.value;
+        document.querySelectorAll('.v-preset-card').forEach((card) => {
+          const input = card.querySelector('input[type="radio"]');
+          card.classList.toggle('selected', Boolean(input && input.checked));
+        });
+
+        if (selectedVal === 'copy') {
+          el.resolutionSelect.value = 'original';
+          el.resolutionSelect.disabled = true;
+          el.resolutionNote.textContent = 'Stream Copy keeps original resolution';
+          el.resolutionNote.style.color = '#fbbf24';
+        } else {
+          el.resolutionSelect.disabled = false;
+          el.resolutionNote.textContent = 'Auto-preserve aspect ratio';
+          el.resolutionNote.style.color = 'var(--text-muted)';
+        }
+      });
+
+      el.btnStartConvert.addEventListener('click', runBatchConversion);
+      el.btnCancelConvert.addEventListener('click', () => {
+        cancelActiveConversion();
+        el.btnCancelConvert.disabled = false;
+      });
+      el.btnRetryEngine.addEventListener('click', initFFmpegEngine);
+      el.btnDownloadAll.addEventListener('click', downloadAllCompleted);
+      el.btnResetAll.addEventListener('click', resetAllQueue);
+
+      el.queueList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'preview') openPreviewModal(id);
+        if (action === 'remove') removeQueueItem(id);
+      });
+
+      el.btnToggleLogs.addEventListener('click', () => {
+        vState.logsExpanded = !vState.logsExpanded;
+        el.terminalLogWrapper.classList.toggle('hidden', !vState.logsExpanded);
+        el.logChevron.classList.toggle('open', vState.logsExpanded);
+        if (vState.logsExpanded) {
+          el.terminalLogs.textContent = vState.logs.length ? vState.logs.join('\n') : 'Ready for FFmpeg.wasm commands...';
+          el.terminalLogs.scrollTop = el.terminalLogs.scrollHeight;
+        }
+      });
+
+      el.btnCopyLogs.addEventListener('click', () => {
+        const text = vState.logs.join('\n') || 'No logs available';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showVideoToast('FFmpeg logs copied to clipboard', 'success');
+        } catch (_) {
+          showVideoToast('Failed to copy logs', 'error');
+        }
+        textarea.remove();
+      });
+
+      el.btnClosePreview.addEventListener('click', closePreviewModal);
+      el.btnModalCloseSecondary.addEventListener('click', closePreviewModal);
+      el.previewModal.addEventListener('click', (e) => {
+        if (e.target === el.previewModal) closePreviewModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !el.previewModal.classList.contains('hidden')) {
+          closePreviewModal();
+        }
+      });
     })();
   </script>
 </body>
