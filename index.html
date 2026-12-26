@@ -2648,8 +2648,8 @@
             <line x1="8" y1="13" x2="16" y2="13" />
             <line x1="8" y1="17" x2="13" y2="17" />
           </svg>
-          <span>PDF → Images</span>
-          <span class="mode-badge">PDF.js</span>
+          <span>PDF Tools</span>
+          <span class="mode-badge">PDF</span>
         </button>
         <button type="button" class="mode-tab" data-mode="batch" id="modeTabBatch">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
@@ -3762,11 +3762,12 @@
 
           <h2 class="v-drop-title">Drop a PDF file here, or click to browse</h2>
           <p class="v-drop-sub">
-            Split PDF documents page-by-page into crisp PNG, JPG, or WEBP images. Everything is rendered locally inside your browser.
+            Split PDF pages into crisp PNG, JPG, or WEBP images, or split into smaller lossless PDF files (every X pages or custom range).
           </p>
 
           <div class="v-format-pills">
             <span class="v-fmt-pill primary">.PDF</span>
+            <span class="v-fmt-pill primary">→ Split .PDF</span>
             <span class="v-fmt-pill">→ .PNG</span>
             <span class="v-fmt-pill">→ .JPG</span>
             <span class="v-fmt-pill">→ .WEBP</span>
@@ -3788,53 +3789,74 @@
 
         <!-- Right: Export Settings Panel -->
         <div class="v-panel">
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; flex-direction:column; gap:13px;">
             <div class="v-panel-header">
               <div class="v-panel-title">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                 </svg>
-                <span>Export Settings</span>
+                <span>Split &amp; Export Settings</span>
               </div>
-              <span class="v-panel-tag">PDF → Images</span>
+              <span id="p-panel-tag" class="v-panel-tag">PDF → Images</span>
             </div>
 
-            <!-- Output Format -->
+            <!-- Output Mode -->
             <div>
               <div class="v-field-label">
-                <label for="p-format-select">Image Format</label>
+                <label for="p-mode-select">Split Mode</label>
               </div>
-              <select id="p-format-select" class="v-select">
-                <option value="png">PNG (Lossless)</option>
-                <option value="jpeg">JPG (Compressed)</option>
-                <option value="webp">WEBP (Modern Web)</option>
+              <select id="p-mode-select" class="v-select">
+                <option value="images">Split to Images (PNG / JPG / WEBP)</option>
+                <option value="pdf-chunks">Split to PDF (Every X Pages / File)</option>
+                <option value="pdf-extract">Extract Page Range to Single PDF</option>
               </select>
             </div>
 
-            <!-- Quality Slider (JPG / WEBP) -->
-            <div id="p-quality-row" class="hidden">
-              <div class="v-field-label">
-                <label for="p-quality-slider">Compression Quality</label>
-                <strong id="p-quality-label" style="color:var(--accent-bright); font-family:var(--font-mono);">92%</strong>
+            <!-- Image-Only Settings -->
+            <div id="p-images-settings" style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <div class="v-field-label">
+                  <label for="p-format-select">Image Format</label>
+                </div>
+                <select id="p-format-select" class="v-select">
+                  <option value="png">PNG (Lossless)</option>
+                  <option value="jpeg">JPG (Compressed)</option>
+                  <option value="webp">WEBP (Modern Web)</option>
+                </select>
               </div>
-              <input type="range" id="p-quality-slider" class="f-slider" min="50" max="100" value="92" />
+
+              <div id="p-quality-row" class="hidden">
+                <div class="v-field-label">
+                  <label for="p-quality-slider">Compression Quality</label>
+                  <strong id="p-quality-label" style="color:var(--accent-bright); font-family:var(--font-mono);">92%</strong>
+                </div>
+                <input type="range" id="p-quality-slider" class="f-slider" min="50" max="100" value="92" />
+              </div>
+
+              <div>
+                <div class="v-field-label">
+                  <label for="p-scale-select">Render Resolution (DPI)</label>
+                </div>
+                <select id="p-scale-select" class="v-select">
+                  <option value="1">1x (72 DPI — Fast / Web)</option>
+                  <option value="1.5">1.5x (108 DPI — Standard)</option>
+                  <option value="2" selected>2x (144 DPI — High Quality, Recommended)</option>
+                  <option value="3">3x (216 DPI — Print / Ultra Crisp)</option>
+                </select>
+              </div>
             </div>
 
-            <!-- Render Scale / DPI -->
-            <div>
+            <!-- PDF Chunk Settings (Every X Pages / File) -->
+            <div id="p-chunks-settings" class="hidden">
               <div class="v-field-label">
-                <label for="p-scale-select">Render Resolution (DPI)</label>
+                <label for="p-pages-per-file">Pages per PDF File</label>
+                <span id="p-chunks-note" style="font-size:11px; color:var(--accent-bright); font-family:var(--font-mono);">Lossless vector PDF</span>
               </div>
-              <select id="p-scale-select" class="v-select">
-                <option value="1">1x (72 DPI — Fast / Web)</option>
-                <option value="1.5">1.5x (108 DPI — Standard)</option>
-                <option value="2" selected>2x (144 DPI — High Quality, Recommended)</option>
-                <option value="3">3x (216 DPI — Print / Ultra Crisp)</option>
-              </select>
+              <input type="number" id="p-pages-per-file" class="p-input" min="1" max="9999" value="3" />
             </div>
 
-            <!-- Page Range -->
-            <div>
+            <!-- Page Range (for Images & Extract Single PDF) -->
+            <div id="p-range-wrap">
               <div class="v-field-label">
                 <label for="p-range-input">Page Range</label>
                 <span id="p-range-note" style="font-size:11px; color:var(--text-muted);">Leave empty for all pages</span>
@@ -3876,7 +3898,7 @@
                 <span id="p-page-counter-badge" class="v-preset-badge" style="background:var(--accent-soft); color:var(--accent-bright);">Page 1 / 1</span>
                 <h3 id="p-active-file-title" style="font-size:13.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Rendering...</h3>
               </div>
-              <p id="p-active-stage-text" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Converting PDF pages to images...</p>
+              <p id="p-active-stage-text" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Processing PDF...</p>
             </div>
           </div>
 
@@ -3893,12 +3915,12 @@
         </div>
       </section>
 
-      <!-- Rendered Pages Results Section -->
+      <!-- Rendered Pages / Split PDFs Results Section -->
       <section id="p-results-section" class="v-queue-section hidden">
         <div class="v-queue-header">
           <div class="v-queue-title-wrap">
-            <h2 style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Rendered Pages</h2>
-            <span id="p-results-count-badge" class="v-status-pill v-status-completed">0 pages</span>
+            <h2 id="p-results-title" style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Rendered Pages</h2>
+            <span id="p-results-count-badge" class="v-status-pill v-status-completed">0 items</span>
           </div>
 
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -3918,6 +3940,7 @@
         </div>
 
         <div id="p-pages-grid" class="p-pages-grid"></div>
+        <div id="p-pdf-list" class="v-queue-list hidden"></div>
       </section>
 
       <!-- Subtle Engine Info Bar -->
@@ -7769,17 +7792,25 @@
         'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
       ];
 
+      const PDFLIB_MIRRORS = [
+        'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+        'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+      ];
+
       const pState = {
         engineReady: false,
         engineLoading: false,
         pdfDoc: null,
+        pdfBytes: null,
         pdfName: '',
         pdfBaseName: '',
         pdfSize: 0,
         totalPages: 0,
         isRendering: false,
         cancelRequested: false,
-        renderedPages: [] // { pageNum, width, height, size, blob, url, filename, mime }
+        resultMode: 'images', // 'images' | 'pdf'
+        renderedPages: [], // { pageNum, width, height, size, blob, url, filename, mime }
+        splitPdfs: [] // { partNum, startPage, endPage, pageCount, size, blob, url, filename }
       };
 
       const el = {
@@ -7795,6 +7826,14 @@
         loadedPill: document.getElementById('p-loaded-pill'),
         loadedName: document.getElementById('p-loaded-name'),
         loadedMeta: document.getElementById('p-loaded-meta'),
+
+        panelTag: document.getElementById('p-panel-tag'),
+        modeSelect: document.getElementById('p-mode-select'),
+        imagesSettings: document.getElementById('p-images-settings'),
+        chunksSettings: document.getElementById('p-chunks-settings'),
+        pagesPerFile: document.getElementById('p-pages-per-file'),
+        chunksNote: document.getElementById('p-chunks-note'),
+        rangeWrap: document.getElementById('p-range-wrap'),
 
         formatSelect: document.getElementById('p-format-select'),
         qualityRow: document.getElementById('p-quality-row'),
@@ -7817,11 +7856,13 @@
         progressBarFill: document.getElementById('p-progress-bar-fill'),
 
         resultsSection: document.getElementById('p-results-section'),
+        resultsTitle: document.getElementById('p-results-title'),
         resultsCountBadge: document.getElementById('p-results-count-badge'),
         btnDownloadZip: document.getElementById('p-btn-download-zip'),
         btnDownloadAll: document.getElementById('p-btn-download-all'),
         btnClear: document.getElementById('p-btn-clear'),
         pagesGrid: document.getElementById('p-pages-grid'),
+        pdfList: document.getElementById('p-pdf-list'),
 
         toastContainer: document.getElementById('v-toast-container')
       };
@@ -7967,6 +8008,20 @@
         throw lastErr || new Error('Unable to load JSZip from CDN.');
       }
 
+      async function ensurePdfLib() {
+        if (window.PDFLib) return window.PDFLib;
+        let lastErr = null;
+        for (const url of PDFLIB_MIRRORS) {
+          try {
+            await loadScriptTag(url);
+            if (window.PDFLib) return window.PDFLib;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Unable to load pdf-lib from CDN.');
+      }
+
       function parsePageRange(inputStr, totalPages) {
         const trimmed = (inputStr || '').trim();
         if (!trimmed) {
@@ -7996,12 +8051,41 @@
           if (p.url) URL.revokeObjectURL(p.url);
         });
         pState.renderedPages = [];
+        pState.splitPdfs.forEach((p) => {
+          if (p.url) URL.revokeObjectURL(p.url);
+        });
+        pState.splitPdfs = [];
+      }
+
+      function syncModeUI() {
+        const mode = el.modeSelect.value;
+        el.imagesSettings.classList.toggle('hidden', mode !== 'images');
+        el.chunksSettings.classList.toggle('hidden', mode !== 'pdf-chunks');
+        el.rangeWrap.classList.toggle('hidden', mode === 'pdf-chunks');
+
+        if (mode === 'images') {
+          el.panelTag.textContent = 'PDF → Images';
+        } else if (mode === 'pdf-chunks') {
+          el.panelTag.textContent = 'PDF → Split PDF';
+        } else {
+          el.panelTag.textContent = 'PDF → Extract';
+        }
+        updateButtons();
       }
 
       function updateButtons() {
+        const mode = el.modeSelect.value;
+        if (pState.totalPages > 0 && mode === 'pdf-chunks') {
+          const perFile = Math.max(1, parseInt(el.pagesPerFile.value, 10) || 1);
+          const numFiles = Math.ceil(pState.totalPages / perFile);
+          el.chunksNote.textContent = `${pState.totalPages} pages → ${numFiles} PDF file${numFiles > 1 ? 's' : ''}`;
+        } else {
+          el.chunksNote.textContent = 'Lossless vector PDF';
+        }
+
         if (pState.isRendering) {
           el.btnRender.disabled = true;
-          el.btnRenderLabel.textContent = 'Splitting Pages...';
+          el.btnRenderLabel.textContent = mode === 'images' ? 'Splitting Pages...' : 'Splitting PDF...';
           el.btnCancel.classList.remove('hidden');
         } else {
           el.btnCancel.classList.add('hidden');
@@ -8010,7 +8094,18 @@
             el.btnRenderLabel.textContent = pState.engineLoading ? 'Loading PDF.js...' : 'Engine Unavailable';
           } else if (!pState.pdfDoc) {
             el.btnRender.disabled = true;
-            el.btnRenderLabel.textContent = 'Split PDF to Images';
+            el.btnRenderLabel.textContent = mode === 'images' ? 'Split PDF to Images' : 'Split PDF';
+          } else if (mode === 'pdf-chunks') {
+            const perFile = Math.max(1, parseInt(el.pagesPerFile.value, 10) || 1);
+            const numFiles = Math.ceil(pState.totalPages / perFile);
+            el.btnRender.disabled = false;
+            el.btnRenderLabel.textContent = `Split into ${numFiles} PDF File${numFiles > 1 ? 's' : ''} (${perFile} pg/file)`;
+          } else if (mode === 'pdf-extract') {
+            const pages = parsePageRange(el.rangeInput.value, pState.totalPages);
+            el.btnRender.disabled = pages.length === 0;
+            el.btnRenderLabel.textContent = pages.length > 0
+              ? `Extract ${pages.length} Page${pages.length > 1 ? 's' : ''} to 1 PDF`
+              : 'Invalid Page Range';
           } else {
             const pages = parsePageRange(el.rangeInput.value, pState.totalPages);
             el.btnRender.disabled = pages.length === 0;
@@ -8035,6 +8130,7 @@
 
         try {
           const buf = await file.arrayBuffer();
+          pState.pdfBytes = new Uint8Array(buf.slice(0));
           const loadingTask = window.pdfjsLib.getDocument({ data: new Uint8Array(buf) });
           const pdfDoc = await loadingTask.promise;
 
@@ -8069,6 +8165,112 @@
         });
       }
 
+      async function runPdfAction() {
+        const mode = el.modeSelect.value;
+        if (mode === 'images') {
+          await renderPdfPages();
+        } else {
+          await splitPdfToPdfs(mode);
+        }
+      }
+
+      async function splitPdfToPdfs(mode) {
+        if (!pState.pdfBytes || pState.isRendering) return;
+
+        pState.isRendering = true;
+        pState.cancelRequested = false;
+        pState.resultMode = 'pdf';
+        revokeRenderedPages();
+        renderResultsGrid();
+        updateButtons();
+
+        el.progressSection.classList.remove('hidden');
+        el.progressSpinner.classList.remove('hidden');
+        el.activeFileTitle.textContent = pState.pdfName;
+        el.activeStageText.textContent = 'Loading pdf-lib lossless engine...';
+        el.progressPercent.textContent = '0%';
+        el.progressBarFill.style.width = '0%';
+
+        try {
+          const PDFLib = await ensurePdfLib();
+          const srcDoc = await PDFLib.PDFDocument.load(pState.pdfBytes, { ignoreEncryption: true });
+          const totalPages = srcDoc.getPageCount();
+
+          let chunks = [];
+          if (mode === 'pdf-chunks') {
+            const perFile = Math.max(1, parseInt(el.pagesPerFile.value, 10) || 1);
+            for (let start = 1; start <= totalPages; start += perFile) {
+              const end = Math.min(totalPages, start + perFile - 1);
+              const pageNums = [];
+              for (let p = start; p <= end; p++) pageNums.push(p);
+              chunks.push({ startPage: start, endPage: end, pageNums });
+            }
+          } else {
+            const selected = parsePageRange(el.rangeInput.value, totalPages);
+            if (!selected.length) {
+              throw new Error('No valid pages in the specified range');
+            }
+            chunks.push({ startPage: selected[0], endPage: selected[selected.length - 1], pageNums: selected });
+          }
+
+          const padLen = String(chunks.length).length;
+
+          for (let i = 0; i < chunks.length; i++) {
+            if (pState.cancelRequested) break;
+
+            const ch = chunks[i];
+            el.pageCounterBadge.textContent = `File ${i + 1} / ${chunks.length}`;
+            el.activeStageText.textContent = `Creating PDF part ${i + 1} (Pages ${ch.startPage}–${ch.endPage})...`;
+
+            const newDoc = await PDFLib.PDFDocument.create();
+            const zeroBasedIndices = ch.pageNums.map((n) => n - 1);
+            const copiedPages = await newDoc.copyPages(srcDoc, zeroBasedIndices);
+            copiedPages.forEach((pg) => newDoc.addPage(pg));
+
+            const outBytes = await newDoc.save();
+            const blob = new Blob([outBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const partPad = String(i + 1).padStart(Math.max(2, padLen), '0');
+            const filename = mode === 'pdf-chunks'
+              ? `${pState.pdfBaseName}_part_${partPad}_p${ch.startPage}-${ch.endPage}.pdf`
+              : `${pState.pdfBaseName}_extracted_p${ch.startPage}-${ch.endPage}.pdf`;
+
+            pState.splitPdfs.push({
+              partNum: i + 1,
+              startPage: ch.startPage,
+              endPage: ch.endPage,
+              pageCount: ch.pageNums.length,
+              size: blob.size,
+              blob,
+              url,
+              filename
+            });
+
+            const pct = Math.round(((i + 1) / chunks.length) * 100);
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressBarFill.style.width = `${pct}%`;
+            renderResultsGrid();
+          }
+
+          el.progressSpinner.classList.add('hidden');
+          if (pState.cancelRequested) {
+            el.activeStageText.textContent = `Cancelled after ${pState.splitPdfs.length} PDF file(s).`;
+            showPdfToast('PDF split cancelled', 'warning');
+          } else {
+            el.activeStageText.textContent = `Successfully created ${pState.splitPdfs.length} lossless PDF file(s)!`;
+            showPdfToast(`Split into ${pState.splitPdfs.length} PDF file${pState.splitPdfs.length > 1 ? 's' : ''}!`, 'success');
+          }
+        } catch (err) {
+          console.error('PDF split error:', err);
+          el.progressSpinner.classList.add('hidden');
+          el.activeStageText.textContent = `Error: ${err.message || err}`;
+          showPdfToast(`PDF split failed: ${err.message || err}`, 'error');
+        } finally {
+          pState.isRendering = false;
+          updateButtons();
+        }
+      }
+
       async function renderPdfPages() {
         if (!pState.pdfDoc || pState.isRendering) return;
         const targetPages = parsePageRange(el.rangeInput.value, pState.totalPages);
@@ -8085,6 +8287,7 @@
 
         pState.isRendering = true;
         pState.cancelRequested = false;
+        pState.resultMode = 'images';
         revokeRenderedPages();
         renderResultsGrid();
         updateButtons();
@@ -8112,7 +8315,6 @@
             canvas.width = Math.floor(viewport.width);
             canvas.height = Math.floor(viewport.height);
 
-            // Fill white background for opaque formats like JPEG
             if (fmt === 'jpeg') {
               ctx.fillStyle = '#ffffff';
               ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -8162,41 +8364,78 @@
       }
 
       function renderResultsGrid() {
-        if (!pState.renderedPages.length) {
+        const isPdfOut = pState.resultMode === 'pdf';
+        const items = isPdfOut ? pState.splitPdfs : pState.renderedPages;
+
+        if (!items.length) {
           el.resultsSection.classList.add('hidden');
           el.pagesGrid.innerHTML = '';
+          el.pdfList.innerHTML = '';
           return;
         }
 
         el.resultsSection.classList.remove('hidden');
-        el.resultsCountBadge.textContent = `${pState.renderedPages.length} page${pState.renderedPages.length > 1 ? 's' : ''}`;
+        el.resultsTitle.textContent = isPdfOut ? 'Split PDF Files' : 'Rendered Pages';
+        el.resultsCountBadge.textContent = isPdfOut
+          ? `${items.length} PDF file${items.length > 1 ? 's' : ''}`
+          : `${items.length} page${items.length > 1 ? 's' : ''}`;
 
-        el.pagesGrid.innerHTML = pState.renderedPages.map((p, idx) => `
-          <div class="p-page-card">
-            <div class="p-page-thumb-wrap">
-              <span class="p-page-num-badge">Page ${p.pageNum}</span>
-              <img src="${p.url}" alt="Page ${p.pageNum}" loading="lazy" />
-            </div>
-            <div class="p-page-footer">
-              <div class="p-page-meta">
-                <span>${p.width} × ${p.height}</span>
-                <span>${formatBytes(p.size)}</span>
+        el.pagesGrid.classList.toggle('hidden', isPdfOut);
+        el.pdfList.classList.toggle('hidden', !isPdfOut);
+
+        if (isPdfOut) {
+          el.pdfList.innerHTML = pState.splitPdfs.map((item) => `
+            <div class="v-queue-item">
+              <div class="v-queue-item-left">
+                <div class="v-ext-box">PDF</div>
+                <div class="v-item-info">
+                  <div class="v-item-top">
+                    <span class="v-item-name" title="${escapeHtml(item.filename)}">${escapeHtml(item.filename)}</span>
+                    <span class="v-status-pill v-status-completed">Pages ${item.startPage}–${item.endPage} (${item.pageCount} pg)</span>
+                  </div>
+                  <div class="v-item-meta">
+                    <span>${formatBytes(item.size)}</span>
+                    <span>•</span>
+                    <span>Lossless Vector PDF</span>
+                  </div>
+                </div>
               </div>
-              <div class="p-page-actions">
-                <button type="button" class="f-btn f-btn-sm" data-p-action="edit" data-p-idx="${idx}" title="Open this page in Image Editor">
-                  Edit
-                </button>
-                <a href="${p.url}" download="${escapeHtml(p.filename)}" class="f-btn f-btn-sm v-btn-success">
-                  Download
+              <div class="v-item-actions">
+                <a href="${item.url}" download="${escapeHtml(item.filename)}" class="f-btn f-btn-sm v-btn-success">
+                  Download PDF
                 </a>
               </div>
             </div>
-          </div>
-        `).join('');
+          `).join('');
+        } else {
+          el.pagesGrid.innerHTML = pState.renderedPages.map((p, idx) => `
+            <div class="p-page-card">
+              <div class="p-page-thumb-wrap">
+                <span class="p-page-num-badge">Page ${p.pageNum}</span>
+                <img src="${p.url}" alt="Page ${p.pageNum}" loading="lazy" />
+              </div>
+              <div class="p-page-footer">
+                <div class="p-page-meta">
+                  <span>${p.width} × ${p.height}</span>
+                  <span>${formatBytes(p.size)}</span>
+                </div>
+                <div class="p-page-actions">
+                  <button type="button" class="f-btn f-btn-sm" data-p-action="edit" data-p-idx="${idx}" title="Open this page in Image Editor">
+                    Edit
+                  </button>
+                  <a href="${p.url}" download="${escapeHtml(p.filename)}" class="f-btn f-btn-sm v-btn-success">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
       }
 
       async function downloadAllAsZip() {
-        if (!pState.renderedPages.length) return;
+        const items = pState.resultMode === 'pdf' ? pState.splitPdfs : pState.renderedPages;
+        if (!items.length) return;
         const origText = el.btnDownloadZip.innerHTML;
         el.btnDownloadZip.disabled = true;
         el.btnDownloadZip.textContent = 'Creating ZIP...';
@@ -8204,19 +8443,21 @@
         try {
           const JSZip = await ensureJsZip();
           const zip = new JSZip();
-          pState.renderedPages.forEach((p) => {
-            zip.file(p.filename, p.blob);
+          items.forEach((item) => {
+            zip.file(item.filename, item.blob);
           });
           const zipBlob = await zip.generateAsync({ type: 'blob' });
           const zipUrl = URL.createObjectURL(zipBlob);
           const a = document.createElement('a');
           a.href = zipUrl;
-          a.download = `${pState.pdfBaseName}_pages.zip`;
+          a.download = pState.resultMode === 'pdf'
+            ? `${pState.pdfBaseName}_split_pdfs.zip`
+            : `${pState.pdfBaseName}_pages.zip`;
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
-          showPdfToast(`Downloaded ${pState.pdfBaseName}_pages.zip`, 'success');
+          showPdfToast(`Downloaded ${a.download}`, 'success');
         } catch (err) {
           console.error('ZIP export error:', err);
           showPdfToast(`ZIP failed: ${err.message || err}`, 'error');
@@ -8227,24 +8468,26 @@
       }
 
       function downloadAllIndividually() {
-        if (!pState.renderedPages.length) return;
-        pState.renderedPages.forEach((p, idx) => {
+        const items = pState.resultMode === 'pdf' ? pState.splitPdfs : pState.renderedPages;
+        if (!items.length) return;
+        items.forEach((item, idx) => {
           setTimeout(() => {
             const a = document.createElement('a');
-            a.href = p.url;
-            a.download = p.filename;
+            a.href = item.url;
+            a.download = item.filename;
             document.body.appendChild(a);
             a.click();
             a.remove();
           }, idx * 250);
         });
-        showPdfToast(`Downloading ${pState.renderedPages.length} image(s)...`, 'success');
+        showPdfToast(`Downloading ${items.length} file(s)...`, 'success');
       }
 
       function clearPdfWorkspace() {
         if (pState.isRendering) return;
         revokeRenderedPages();
         pState.pdfDoc = null;
+        pState.pdfBytes = null;
         pState.pdfName = '';
         pState.pdfBaseName = '';
         pState.totalPages = 0;
@@ -8291,6 +8534,9 @@
         }
       });
 
+      el.modeSelect.addEventListener('change', syncModeUI);
+      el.pagesPerFile.addEventListener('input', updateButtons);
+
       el.formatSelect.addEventListener('change', () => {
         const isLossy = el.formatSelect.value === 'jpeg' || el.formatSelect.value === 'webp';
         el.qualityRow.classList.toggle('hidden', !isLossy);
@@ -8303,7 +8549,7 @@
 
       el.rangeInput.addEventListener('input', updateButtons);
 
-      el.btnRender.addEventListener('click', renderPdfPages);
+      el.btnRender.addEventListener('click', runPdfAction);
       el.btnCancel.addEventListener('click', () => {
         pState.cancelRequested = true;
       });
