@@ -2398,6 +2398,126 @@
     .v-toast.warning { border-color: rgba(245, 158, 11, 0.45); background: rgba(120, 53, 15, 0.94); color: #fef3c7; }
     .v-toast.error { border-color: rgba(239, 68, 68, 0.45); background: rgba(127, 29, 29, 0.94); color: #fee2e2; }
 
+    /* PDF-to-Images Workspace Extras */
+    .p-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-control);
+      border: 1px solid var(--border-control);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .p-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .p-loaded-pill {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-bright);
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 100%;
+    }
+
+    .p-loaded-pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 280px;
+    }
+
+    .p-pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .p-page-card {
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .p-page-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .p-page-thumb-wrap {
+      background: #07090d;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .p-page-thumb-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .p-page-num-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(13, 15, 19, 0.85);
+      border: 1px solid var(--border-control);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .p-page-footer {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .p-page-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    .p-page-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .p-page-actions .f-btn {
+      flex: 1;
+      justify-content: center;
+    }
+
     /* Responsive layout fallback for tablets & phones (<= 860px) */
     @media (max-width: 980px) {
       .status-pill {
@@ -2520,6 +2640,17 @@
           <span>Video → MP4</span>
           <span class="mode-badge">FFmpeg</span>
         </button>
+        <button type="button" class="mode-tab" data-mode="pdf" id="modeTabPdf">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg>
+          <span>PDF → Images</span>
+          <span class="mode-badge">PDF.js</span>
+        </button>
       </nav>
 
       <div class="status-pill" id="statusPill" title="Current image and live output resolution">
@@ -2614,6 +2745,20 @@
       <div id="v-engine-badge" class="v-badge v-badge-loading">
         <span id="v-engine-dot" class="v-dot v-dot-loading"></span>
         <span id="v-engine-status-text">FFmpeg.wasm Ready on Demand</span>
+      </div>
+    </div>
+
+    <div class="v-header-badges hidden" id="pdfCommandActions">
+      <div class="v-badge v-badge-privacy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>100% Local Processing • No Server Upload</span>
+      </div>
+      <div id="p-engine-badge" class="v-badge v-badge-loading">
+        <span id="p-engine-dot" class="v-dot v-dot-loading"></span>
+        <span id="p-engine-status-text">PDF.js Ready on Demand</span>
       </div>
     </div>
   </header>
@@ -3552,6 +3697,211 @@
       <div class="v-engine-footer-note">
         <span>Powered by FFmpeg.wasm v0.12 (Single-Thread WebAssembly Engine)</span>
         <span>Supports .AVI, .MKV, .MOV, .WMV, .FLV, .WEBM → .MP4 (H.264 + AAC)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 3 WORKSPACE: PDF TO IMAGES SPLITTER (PDF.JS)
+       ======================================================================== -->
+  <section class="workspace video-workspace hidden" id="pdfWorkspace" aria-label="PDF to Images Splitter">
+    <div class="v-container">
+
+      <!-- Engine Error Banner -->
+      <div id="p-engine-error-banner" class="v-error-banner hidden">
+        <div class="v-error-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="flex-shrink:0; margin-top:2px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div>
+            <div class="v-error-title">Unable to load PDF.js engine</div>
+            <div id="p-engine-error-detail" class="v-error-detail">Please check your internet connection to load PDF.js on first use.</div>
+          </div>
+        </div>
+        <button type="button" id="p-btn-retry-engine" class="f-btn f-btn-danger">Retry Engine</button>
+      </div>
+
+      <!-- Top Grid: Dropzone + Export Settings -->
+      <div class="v-top-grid">
+
+        <!-- Left: PDF Drag & Drop Zone -->
+        <div id="p-drop-zone" class="v-dropzone" tabindex="0" role="button" aria-label="Drag and drop a PDF file here">
+          <input id="p-file-input" type="file" accept=".pdf,application/pdf" class="offscreen-input" />
+
+          <div class="v-drop-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </div>
+
+          <h2 class="v-drop-title">Drop a PDF file here, or click to browse</h2>
+          <p class="v-drop-sub">
+            Split PDF documents page-by-page into crisp PNG, JPG, or WEBP images. Everything is rendered locally inside your browser.
+          </p>
+
+          <div class="v-format-pills">
+            <span class="v-fmt-pill primary">.PDF</span>
+            <span class="v-fmt-pill">→ .PNG</span>
+            <span class="v-fmt-pill">→ .JPG</span>
+            <span class="v-fmt-pill">→ .WEBP</span>
+            <span class="v-fmt-pill">.ZIP Batch</span>
+          </div>
+
+          <span class="f-btn f-btn-primary" style="padding: 8px 18px; font-size: 13px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Select PDF File</span>
+          </span>
+
+          <div id="p-loaded-pill" class="p-loaded-pill hidden">
+            <span id="p-loaded-name">document.pdf</span>
+            <strong id="p-loaded-meta" style="font-family:var(--font-mono); font-size:11px;">0 pages</strong>
+          </div>
+        </div>
+
+        <!-- Right: Export Settings Panel -->
+        <div class="v-panel">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="v-panel-header">
+              <div class="v-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>Export Settings</span>
+              </div>
+              <span class="v-panel-tag">PDF → Images</span>
+            </div>
+
+            <!-- Output Format -->
+            <div>
+              <div class="v-field-label">
+                <label for="p-format-select">Image Format</label>
+              </div>
+              <select id="p-format-select" class="v-select">
+                <option value="png">PNG (Lossless)</option>
+                <option value="jpeg">JPG (Compressed)</option>
+                <option value="webp">WEBP (Modern Web)</option>
+              </select>
+            </div>
+
+            <!-- Quality Slider (JPG / WEBP) -->
+            <div id="p-quality-row" class="hidden">
+              <div class="v-field-label">
+                <label for="p-quality-slider">Compression Quality</label>
+                <strong id="p-quality-label" style="color:var(--accent-bright); font-family:var(--font-mono);">92%</strong>
+              </div>
+              <input type="range" id="p-quality-slider" class="f-slider" min="50" max="100" value="92" />
+            </div>
+
+            <!-- Render Scale / DPI -->
+            <div>
+              <div class="v-field-label">
+                <label for="p-scale-select">Render Resolution (DPI)</label>
+              </div>
+              <select id="p-scale-select" class="v-select">
+                <option value="1">1x (72 DPI — Fast / Web)</option>
+                <option value="1.5">1.5x (108 DPI — Standard)</option>
+                <option value="2" selected>2x (144 DPI — High Quality, Recommended)</option>
+                <option value="3">3x (216 DPI — Print / Ultra Crisp)</option>
+              </select>
+            </div>
+
+            <!-- Page Range -->
+            <div>
+              <div class="v-field-label">
+                <label for="p-range-input">Page Range</label>
+                <span id="p-range-note" style="font-size:11px; color:var(--text-muted);">Leave empty for all pages</span>
+              </div>
+              <input type="text" id="p-range-input" class="p-input" placeholder="All pages (e.g. 1-5, 8, 10-12)" />
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="v-actions">
+            <button type="button" id="p-btn-render" class="f-btn f-btn-primary" style="flex:1;" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              <span id="p-btn-render-label">Split PDF to Images</span>
+            </button>
+
+            <button type="button" id="p-btn-cancel" class="f-btn f-btn-danger hidden">
+              <span>Cancel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Render Progress Card -->
+      <section id="p-progress-section" class="v-progress-card hidden">
+        <div class="v-progress-top">
+          <div class="v-progress-left">
+            <div id="p-progress-spinner" class="v-spinner-box">
+              <svg class="v-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle opacity="0.25" cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="p-page-counter-badge" class="v-preset-badge" style="background:var(--accent-soft); color:var(--accent-bright);">Page 1 / 1</span>
+                <h3 id="p-active-file-title" style="font-size:13.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Rendering...</h3>
+              </div>
+              <p id="p-active-stage-text" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Converting PDF pages to images...</p>
+            </div>
+          </div>
+
+          <div class="v-progress-stats">
+            <div>
+              <div class="v-stat-label">Progress</div>
+              <div id="p-progress-percent" class="v-stat-pct">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-progress-track">
+          <div id="p-progress-bar-fill" class="v-progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Rendered Pages Results Section -->
+      <section id="p-results-section" class="v-queue-section hidden">
+        <div class="v-queue-header">
+          <div class="v-queue-title-wrap">
+            <h2 style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Rendered Pages</h2>
+            <span id="p-results-count-badge" class="v-status-pill v-status-completed">0 pages</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="p-btn-download-zip" class="f-btn f-btn-sm v-btn-success">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download ZIP</span>
+            </button>
+            <button type="button" id="p-btn-download-all" class="f-btn f-btn-sm">
+              <span>Download All</span>
+            </button>
+            <button type="button" id="p-btn-clear" class="f-btn f-btn-sm">
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="p-pages-grid" class="p-pages-grid"></div>
+      </section>
+
+      <!-- Subtle Engine Info Bar -->
+      <div class="v-engine-footer-note">
+        <span>Powered by PDF.js (100% Client-Side Canvas Rendering)</span>
+        <span>Export pages as .PNG, .JPG, .WEBP or batch .ZIP — or send any page straight to Image Editor</span>
       </div>
     </div>
   </section>
@@ -5627,7 +5977,7 @@
         // Window Drag & Drop and Clipboard Paste (only active in Image Editor mode)
         window.addEventListener('dragover', e => {
           e.preventDefault();
-          if (window.__winStudioMode === 'video') return;
+          if (window.__winStudioMode !== 'image') return;
           $('dropCurtain').classList.add('visible');
         });
         window.addEventListener('dragleave', e => {
@@ -5636,11 +5986,11 @@
         window.addEventListener('drop', e => {
           e.preventDefault();
           $('dropCurtain').classList.remove('visible');
-          if (window.__winStudioMode === 'video') return;
+          if (window.__winStudioMode !== 'image') return;
           if (e.dataTransfer.files[0]) loadImageFromFile(e.dataTransfer.files[0]);
         });
         window.addEventListener('paste', e => {
-          if (window.__winStudioMode === 'video') return;
+          if (window.__winStudioMode !== 'image') return;
           const items = e.clipboardData && e.clipboardData.items;
           if (!items) return;
           for (const item of items) {
@@ -5993,7 +6343,7 @@
 
         // Keyboard Shortcuts
         window.addEventListener('keydown', e => {
-          if (window.__winStudioMode === 'video') return;
+          if (window.__winStudioMode !== 'image') return;
           const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
 
           // Ctrl+Z Undo Retouch Stroke
@@ -6035,6 +6385,7 @@
       buildStaticUI();
       bindEvents();
       syncExportUI();
+      window.__loadImageIntoEditor = loadImageFromFile;
     })();
   </script>
 
@@ -6049,36 +6400,49 @@
 
       const modeTabImage = document.getElementById('modeTabImage');
       const modeTabVideo = document.getElementById('modeTabVideo');
+      const modeTabPdf = document.getElementById('modeTabPdf');
       const imageWorkspace = document.getElementById('imageWorkspace');
       const videoWorkspace = document.getElementById('videoWorkspace');
+      const pdfWorkspace = document.getElementById('pdfWorkspace');
       const imageCommandActions = document.getElementById('imageCommandActions');
       const videoCommandActions = document.getElementById('videoCommandActions');
+      const pdfCommandActions = document.getElementById('pdfCommandActions');
       const statusPill = document.getElementById('statusPill');
 
       let engineInitializedOnce = false;
 
       function switchStudioMode(mode) {
         window.__winStudioMode = mode;
+        const isImage = mode === 'image';
         const isVideo = mode === 'video';
+        const isPdf = mode === 'pdf';
 
-        modeTabImage.classList.toggle('active', !isVideo);
+        modeTabImage.classList.toggle('active', isImage);
         modeTabVideo.classList.toggle('active', isVideo);
+        modeTabPdf.classList.toggle('active', isPdf);
 
-        imageWorkspace.classList.toggle('hidden', isVideo);
+        imageWorkspace.classList.toggle('hidden', !isImage);
         videoWorkspace.classList.toggle('hidden', !isVideo);
+        pdfWorkspace.classList.toggle('hidden', !isPdf);
 
-        imageCommandActions.classList.toggle('hidden', isVideo);
+        imageCommandActions.classList.toggle('hidden', !isImage);
         videoCommandActions.classList.toggle('hidden', !isVideo);
-        if (statusPill) statusPill.classList.toggle('hidden', isVideo);
+        pdfCommandActions.classList.toggle('hidden', !isPdf);
+        if (statusPill) statusPill.classList.toggle('hidden', !isImage);
 
         if (isVideo && !engineInitializedOnce) {
           engineInitializedOnce = true;
           initFFmpegEngine();
         }
+        if (isPdf && typeof window.__initPdfEngineOnce === 'function') {
+          window.__initPdfEngineOnce();
+        }
       }
 
+      window.__switchStudioMode = switchStudioMode;
       modeTabImage.addEventListener('click', () => switchStudioMode('image'));
       modeTabVideo.addEventListener('click', () => switchStudioMode('video'));
+      modeTabPdf.addEventListener('click', () => switchStudioMode('pdf'));
 
       // ==========================================
       // 1. STATE & CONFIGURATION
@@ -7153,6 +7517,588 @@
         if (e.key === 'Escape' && !el.previewModal.classList.contains('hidden')) {
           closePreviewModal();
         }
+      });
+    })();
+  </script>
+
+  <!-- ======================================================================
+       PDF-TO-IMAGES SPLITTER (PDF.JS + JSZIP)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const PDFJS_MIRRORS = [
+        {
+          label: 'jsDelivr CDN',
+          libUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+          workerUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+        },
+        {
+          label: 'unpkg CDN',
+          libUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+          workerUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+        }
+      ];
+
+      const JSZIP_MIRRORS = [
+        'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+      ];
+
+      const pState = {
+        engineReady: false,
+        engineLoading: false,
+        pdfDoc: null,
+        pdfName: '',
+        pdfBaseName: '',
+        pdfSize: 0,
+        totalPages: 0,
+        isRendering: false,
+        cancelRequested: false,
+        renderedPages: [] // { pageNum, width, height, size, blob, url, filename, mime }
+      };
+
+      const el = {
+        engineBadge: document.getElementById('p-engine-badge'),
+        engineDot: document.getElementById('p-engine-dot'),
+        engineStatusText: document.getElementById('p-engine-status-text'),
+        engineErrorBanner: document.getElementById('p-engine-error-banner'),
+        engineErrorDetail: document.getElementById('p-engine-error-detail'),
+        btnRetryEngine: document.getElementById('p-btn-retry-engine'),
+
+        dropZone: document.getElementById('p-drop-zone'),
+        fileInput: document.getElementById('p-file-input'),
+        loadedPill: document.getElementById('p-loaded-pill'),
+        loadedName: document.getElementById('p-loaded-name'),
+        loadedMeta: document.getElementById('p-loaded-meta'),
+
+        formatSelect: document.getElementById('p-format-select'),
+        qualityRow: document.getElementById('p-quality-row'),
+        qualitySlider: document.getElementById('p-quality-slider'),
+        qualityLabel: document.getElementById('p-quality-label'),
+        scaleSelect: document.getElementById('p-scale-select'),
+        rangeInput: document.getElementById('p-range-input'),
+        rangeNote: document.getElementById('p-range-note'),
+
+        btnRender: document.getElementById('p-btn-render'),
+        btnRenderLabel: document.getElementById('p-btn-render-label'),
+        btnCancel: document.getElementById('p-btn-cancel'),
+
+        progressSection: document.getElementById('p-progress-section'),
+        progressSpinner: document.getElementById('p-progress-spinner'),
+        pageCounterBadge: document.getElementById('p-page-counter-badge'),
+        activeFileTitle: document.getElementById('p-active-file-title'),
+        activeStageText: document.getElementById('p-active-stage-text'),
+        progressPercent: document.getElementById('p-progress-percent'),
+        progressBarFill: document.getElementById('p-progress-bar-fill'),
+
+        resultsSection: document.getElementById('p-results-section'),
+        resultsCountBadge: document.getElementById('p-results-count-badge'),
+        btnDownloadZip: document.getElementById('p-btn-download-zip'),
+        btnDownloadAll: document.getElementById('p-btn-download-all'),
+        btnClear: document.getElementById('p-btn-clear'),
+        pagesGrid: document.getElementById('p-pages-grid'),
+
+        toastContainer: document.getElementById('v-toast-container')
+      };
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+        const val = bytes / Math.pow(1024, i);
+        return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(2)} ${units[i]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showPdfToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `v-toast ${type}`;
+        toast.textContent = message;
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        el.toastContainer.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateY(0)';
+        });
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 260);
+        }, 3400);
+      }
+
+      function setEngineUI(status, text) {
+        if (status === 'loading') {
+          el.engineBadge.className = 'v-badge v-badge-loading';
+          el.engineDot.className = 'v-dot v-dot-loading';
+          el.engineStatusText.textContent = text || 'Loading PDF.js...';
+          el.engineErrorBanner.classList.add('hidden');
+        } else if (status === 'ready') {
+          el.engineBadge.className = 'v-badge v-badge-ready';
+          el.engineDot.className = 'v-dot v-dot-ready';
+          el.engineStatusText.textContent = text || 'PDF.js Ready (100% In-Browser)';
+          el.engineErrorBanner.classList.add('hidden');
+        } else if (status === 'error') {
+          el.engineBadge.className = 'v-badge v-badge-error';
+          el.engineDot.className = 'v-dot v-dot-error';
+          el.engineStatusText.textContent = 'Engine Error';
+          el.engineErrorBanner.classList.remove('hidden');
+          if (text) el.engineErrorDetail.textContent = text;
+        }
+      }
+
+      function loadScriptTag(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error(`Failed to load ${url}`));
+          document.head.appendChild(s);
+        });
+      }
+
+      async function initPdfEngine() {
+        if (pState.engineReady || pState.engineLoading) return;
+        pState.engineLoading = true;
+        setEngineUI('loading', 'Loading PDF.js...');
+        updateButtons();
+
+        try {
+          if (!window.pdfjsLib) {
+            let loadedMirror = null;
+            let lastErr = null;
+            for (const mirror of PDFJS_MIRRORS) {
+              try {
+                setEngineUI('loading', `Loading PDF.js (${mirror.label})...`);
+                await loadScriptTag(mirror.libUrl);
+                if (window.pdfjsLib) {
+                  loadedMirror = mirror;
+                  break;
+                }
+              } catch (err) {
+                lastErr = err;
+              }
+            }
+            if (!window.pdfjsLib) {
+              throw lastErr || new Error('Unable to load PDF.js from CDN.');
+            }
+            // Fetch worker as Blob URL so file:// and strict CORS origins work smoothly
+            try {
+              const res = await fetch(loadedMirror.workerUrl, { cache: 'force-cache' });
+              if (res.ok) {
+                const workerText = await res.text();
+                const blob = new Blob([workerText], { type: 'application/javascript' });
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob);
+              } else {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = loadedMirror.workerUrl;
+              }
+            } catch (_) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc = loadedMirror.workerUrl;
+            }
+          }
+
+          pState.engineReady = true;
+          pState.engineLoading = false;
+          setEngineUI('ready', 'PDF.js Ready (100% In-Browser)');
+          updateButtons();
+        } catch (err) {
+          console.error('PDF.js load error:', err);
+          pState.engineLoading = false;
+          pState.engineReady = false;
+          setEngineUI('error', `Failed to load PDF.js: ${err.message || err}`);
+          updateButtons();
+        }
+      }
+
+      let pdfInitTriggered = false;
+      window.__initPdfEngineOnce = function () {
+        if (!pdfInitTriggered) {
+          pdfInitTriggered = true;
+          initPdfEngine();
+        }
+      };
+
+      async function ensureJsZip() {
+        if (window.JSZip) return window.JSZip;
+        let lastErr = null;
+        for (const url of JSZIP_MIRRORS) {
+          try {
+            await loadScriptTag(url);
+            if (window.JSZip) return window.JSZip;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Unable to load JSZip from CDN.');
+      }
+
+      function parsePageRange(inputStr, totalPages) {
+        const trimmed = (inputStr || '').trim();
+        if (!trimmed) {
+          return Array.from({ length: totalPages }, (_, i) => i + 1);
+        }
+        const pageSet = new Set();
+        const parts = trimmed.split(',');
+        for (const part of parts) {
+          const p = part.trim();
+          if (!p) continue;
+          const rangeMatch = p.match(/^(\d+)\s*-\s*(\d+)$/);
+          if (rangeMatch) {
+            let start = Math.max(1, Math.min(totalPages, parseInt(rangeMatch[1], 10)));
+            let end = Math.max(1, Math.min(totalPages, parseInt(rangeMatch[2], 10)));
+            if (start > end) [start, end] = [end, start];
+            for (let n = start; n <= end; n++) pageSet.add(n);
+          } else if (/^\d+$/.test(p)) {
+            const num = parseInt(p, 10);
+            if (num >= 1 && num <= totalPages) pageSet.add(num);
+          }
+        }
+        return Array.from(pageSet).sort((a, b) => a - b);
+      }
+
+      function revokeRenderedPages() {
+        pState.renderedPages.forEach((p) => {
+          if (p.url) URL.revokeObjectURL(p.url);
+        });
+        pState.renderedPages = [];
+      }
+
+      function updateButtons() {
+        if (pState.isRendering) {
+          el.btnRender.disabled = true;
+          el.btnRenderLabel.textContent = 'Splitting Pages...';
+          el.btnCancel.classList.remove('hidden');
+        } else {
+          el.btnCancel.classList.add('hidden');
+          if (!pState.engineReady) {
+            el.btnRender.disabled = true;
+            el.btnRenderLabel.textContent = pState.engineLoading ? 'Loading PDF.js...' : 'Engine Unavailable';
+          } else if (!pState.pdfDoc) {
+            el.btnRender.disabled = true;
+            el.btnRenderLabel.textContent = 'Split PDF to Images';
+          } else {
+            const pages = parsePageRange(el.rangeInput.value, pState.totalPages);
+            el.btnRender.disabled = pages.length === 0;
+            el.btnRenderLabel.textContent = pages.length > 0
+              ? `Split ${pages.length} Page${pages.length > 1 ? 's' : ''} to ${el.formatSelect.value === 'jpeg' ? 'JPG' : el.formatSelect.value.toUpperCase()}`
+              : 'Invalid Page Range';
+          }
+        }
+      }
+
+      async function loadPdfFile(file) {
+        if (!file) return;
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf) {
+          showPdfToast('Please select a valid .PDF file', 'warning');
+          return;
+        }
+        if (!pState.engineReady) {
+          await initPdfEngine();
+          if (!pState.engineReady) return;
+        }
+
+        try {
+          const buf = await file.arrayBuffer();
+          const loadingTask = window.pdfjsLib.getDocument({ data: new Uint8Array(buf) });
+          const pdfDoc = await loadingTask.promise;
+
+          pState.pdfDoc = pdfDoc;
+          pState.pdfName = file.name;
+          pState.pdfBaseName = file.name.replace(/\.pdf$/i, '') || 'document';
+          pState.pdfSize = file.size;
+          pState.totalPages = pdfDoc.numPages;
+
+          el.loadedName.textContent = file.name;
+          el.loadedMeta.textContent = `${pdfDoc.numPages} page${pdfDoc.numPages > 1 ? 's' : ''} • ${formatBytes(file.size)}`;
+          el.loadedPill.classList.remove('hidden');
+          el.rangeNote.textContent = `1 to ${pdfDoc.numPages} (empty = all)`;
+
+          revokeRenderedPages();
+          renderResultsGrid();
+          updateButtons();
+          showPdfToast(`Loaded "${file.name}" (${pdfDoc.numPages} pages)`, 'success');
+        } catch (err) {
+          console.error('PDF load error:', err);
+          showPdfToast(`Failed to open PDF: ${err.message || err}`, 'error');
+        }
+      }
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (blob) => (blob ? resolve(blob) : reject(new Error('Canvas export failed'))),
+            mime,
+            quality
+          );
+        });
+      }
+
+      async function renderPdfPages() {
+        if (!pState.pdfDoc || pState.isRendering) return;
+        const targetPages = parsePageRange(el.rangeInput.value, pState.totalPages);
+        if (!targetPages.length) {
+          showPdfToast('No valid pages in the specified range', 'warning');
+          return;
+        }
+
+        const fmt = el.formatSelect.value; // 'png' | 'jpeg' | 'webp'
+        const ext = fmt === 'jpeg' ? 'jpg' : fmt;
+        const mime = `image/${fmt}`;
+        const quality = fmt === 'png' ? undefined : parseInt(el.qualitySlider.value, 10) / 100;
+        const scale = parseFloat(el.scaleSelect.value) || 2;
+
+        pState.isRendering = true;
+        pState.cancelRequested = false;
+        revokeRenderedPages();
+        renderResultsGrid();
+        updateButtons();
+
+        el.progressSection.classList.remove('hidden');
+        el.progressSpinner.classList.remove('hidden');
+        el.activeFileTitle.textContent = pState.pdfName;
+        el.progressPercent.textContent = '0%';
+        el.progressBarFill.style.width = '0%';
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const padLen = String(pState.totalPages).length;
+
+        try {
+          for (let i = 0; i < targetPages.length; i++) {
+            if (pState.cancelRequested) break;
+
+            const pageNum = targetPages[i];
+            el.pageCounterBadge.textContent = `Page ${i + 1} / ${targetPages.length}`;
+            el.activeStageText.textContent = `Rendering page ${pageNum} at ${scale}x resolution...`;
+
+            const page = await pState.pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale });
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+
+            // Fill white background for opaque formats like JPEG
+            if (fmt === 'jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            } else {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const blob = await canvasToBlob(canvas, mime, quality);
+            const url = URL.createObjectURL(blob);
+            const paddedNum = String(pageNum).padStart(Math.max(2, padLen), '0');
+
+            pState.renderedPages.push({
+              pageNum,
+              width: canvas.width,
+              height: canvas.height,
+              size: blob.size,
+              blob,
+              url,
+              mime,
+              filename: `${pState.pdfBaseName}_page_${paddedNum}.${ext}`
+            });
+
+            const pct = Math.round(((i + 1) / targetPages.length) * 100);
+            el.progressPercent.textContent = `${pct}%`;
+            el.progressBarFill.style.width = `${pct}%`;
+            renderResultsGrid();
+          }
+
+          el.progressSpinner.classList.add('hidden');
+          if (pState.cancelRequested) {
+            el.activeStageText.textContent = `Cancelled after ${pState.renderedPages.length} page(s).`;
+            showPdfToast('PDF splitting cancelled', 'warning');
+          } else {
+            el.activeStageText.textContent = `Successfully split ${pState.renderedPages.length} page(s) to ${ext.toUpperCase()}!`;
+            showPdfToast(`Split ${pState.renderedPages.length} page(s) to ${ext.toUpperCase()}!`, 'success');
+          }
+        } catch (err) {
+          console.error('PDF render error:', err);
+          el.progressSpinner.classList.add('hidden');
+          el.activeStageText.textContent = `Error: ${err.message || err}`;
+          showPdfToast(`Render failed: ${err.message || err}`, 'error');
+        } finally {
+          pState.isRendering = false;
+          updateButtons();
+        }
+      }
+
+      function renderResultsGrid() {
+        if (!pState.renderedPages.length) {
+          el.resultsSection.classList.add('hidden');
+          el.pagesGrid.innerHTML = '';
+          return;
+        }
+
+        el.resultsSection.classList.remove('hidden');
+        el.resultsCountBadge.textContent = `${pState.renderedPages.length} page${pState.renderedPages.length > 1 ? 's' : ''}`;
+
+        el.pagesGrid.innerHTML = pState.renderedPages.map((p, idx) => `
+          <div class="p-page-card">
+            <div class="p-page-thumb-wrap">
+              <span class="p-page-num-badge">Page ${p.pageNum}</span>
+              <img src="${p.url}" alt="Page ${p.pageNum}" loading="lazy" />
+            </div>
+            <div class="p-page-footer">
+              <div class="p-page-meta">
+                <span>${p.width} × ${p.height}</span>
+                <span>${formatBytes(p.size)}</span>
+              </div>
+              <div class="p-page-actions">
+                <button type="button" class="f-btn f-btn-sm" data-p-action="edit" data-p-idx="${idx}" title="Open this page in Image Editor">
+                  Edit
+                </button>
+                <a href="${p.url}" download="${escapeHtml(p.filename)}" class="f-btn f-btn-sm v-btn-success">
+                  Download
+                </a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async function downloadAllAsZip() {
+        if (!pState.renderedPages.length) return;
+        const origText = el.btnDownloadZip.innerHTML;
+        el.btnDownloadZip.disabled = true;
+        el.btnDownloadZip.textContent = 'Creating ZIP...';
+
+        try {
+          const JSZip = await ensureJsZip();
+          const zip = new JSZip();
+          pState.renderedPages.forEach((p) => {
+            zip.file(p.filename, p.blob);
+          });
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const zipUrl = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = zipUrl;
+          a.download = `${pState.pdfBaseName}_pages.zip`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
+          showPdfToast(`Downloaded ${pState.pdfBaseName}_pages.zip`, 'success');
+        } catch (err) {
+          console.error('ZIP export error:', err);
+          showPdfToast(`ZIP failed: ${err.message || err}`, 'error');
+        } finally {
+          el.btnDownloadZip.disabled = false;
+          el.btnDownloadZip.innerHTML = origText;
+        }
+      }
+
+      function downloadAllIndividually() {
+        if (!pState.renderedPages.length) return;
+        pState.renderedPages.forEach((p, idx) => {
+          setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = p.url;
+            a.download = p.filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, idx * 250);
+        });
+        showPdfToast(`Downloading ${pState.renderedPages.length} image(s)...`, 'success');
+      }
+
+      function clearPdfWorkspace() {
+        if (pState.isRendering) return;
+        revokeRenderedPages();
+        pState.pdfDoc = null;
+        pState.pdfName = '';
+        pState.pdfBaseName = '';
+        pState.totalPages = 0;
+        el.loadedPill.classList.add('hidden');
+        el.progressSection.classList.add('hidden');
+        el.rangeInput.value = '';
+        el.rangeNote.textContent = 'Leave empty for all pages';
+        renderResultsGrid();
+        updateButtons();
+        showPdfToast('PDF workspace cleared', 'info');
+      }
+
+      // Event Listeners
+      el.dropZone.addEventListener('click', () => el.fileInput.click());
+      el.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) loadPdfFile(e.target.files[0]);
+        el.fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        el.dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.add('v-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        el.dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.remove('v-dragover');
+        });
+      });
+      el.dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadPdfFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      el.formatSelect.addEventListener('change', () => {
+        const isLossy = el.formatSelect.value === 'jpeg' || el.formatSelect.value === 'webp';
+        el.qualityRow.classList.toggle('hidden', !isLossy);
+        updateButtons();
+      });
+
+      el.qualitySlider.addEventListener('input', () => {
+        el.qualityLabel.textContent = `${el.qualitySlider.value}%`;
+      });
+
+      el.rangeInput.addEventListener('input', updateButtons);
+
+      el.btnRender.addEventListener('click', renderPdfPages);
+      el.btnCancel.addEventListener('click', () => {
+        pState.cancelRequested = true;
+      });
+      el.btnRetryEngine.addEventListener('click', initPdfEngine);
+      el.btnDownloadZip.addEventListener('click', downloadAllAsZip);
+      el.btnDownloadAll.addEventListener('click', downloadAllIndividually);
+      el.btnClear.addEventListener('click', clearPdfWorkspace);
+
+      el.pagesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-p-action="edit"]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-p-idx'), 10);
+        const pageObj = pState.renderedPages[idx];
+        if (!pageObj || typeof window.__loadImageIntoEditor !== 'function') return;
+        const file = new File([pageObj.blob], pageObj.filename, { type: pageObj.mime });
+        window.__switchStudioMode('image');
+        window.__loadImageIntoEditor(file);
+        showPdfToast(`Opened Page ${pageObj.pageNum} in Image Editor`, 'success');
       });
     })();
   </script>
