@@ -2651,6 +2651,14 @@
           <span>PDF → Images</span>
           <span class="mode-badge">PDF.js</span>
         </button>
+        <button type="button" class="mode-tab" data-mode="batch" id="modeTabBatch">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="14" height="14" rx="2" />
+            <path d="M8 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2" />
+          </svg>
+          <span>Batch Convert</span>
+        </button>
       </nav>
 
       <div class="status-pill" id="statusPill" title="Current image and live output resolution">
@@ -2759,6 +2767,20 @@
       <div id="p-engine-badge" class="v-badge v-badge-loading">
         <span id="p-engine-dot" class="v-dot v-dot-loading"></span>
         <span id="p-engine-status-text">PDF.js Ready on Demand</span>
+      </div>
+    </div>
+
+    <div class="v-header-badges hidden" id="batchCommandActions">
+      <div class="v-badge v-badge-privacy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>100% Local Processing • No Server Upload</span>
+      </div>
+      <div class="v-badge v-badge-ready">
+        <span class="v-dot v-dot-ready"></span>
+        <span>Canvas Batch Engine Ready</span>
       </div>
     </div>
   </header>
@@ -3902,6 +3924,199 @@
       <div class="v-engine-footer-note">
         <span>Powered by PDF.js (100% Client-Side Canvas Rendering)</span>
         <span>Export pages as .PNG, .JPG, .WEBP or batch .ZIP — or send any page straight to Image Editor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 4 WORKSPACE: BATCH IMAGE CONVERTER
+       ======================================================================== -->
+  <section class="workspace video-workspace hidden" id="batchWorkspace" aria-label="Batch Image Converter">
+    <div class="v-container">
+
+      <!-- Top Grid: Dropzone + Batch Settings -->
+      <div class="v-top-grid">
+
+        <!-- Left: Multi-Image Dropzone -->
+        <div id="b-drop-zone" class="v-dropzone" tabindex="0" role="button" aria-label="Drag and drop multiple images here">
+          <input id="b-file-input" type="file" multiple accept="image/*" class="offscreen-input" />
+
+          <div class="v-drop-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="7" width="14" height="14" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2" />
+            </svg>
+          </div>
+
+          <h2 class="v-drop-title">Drop multiple images here, or click to browse</h2>
+          <p class="v-drop-sub">
+            Convert, compress, and resize an entire batch of images at once. Everything runs locally inside your browser.
+          </p>
+
+          <div class="v-format-pills">
+            <span class="v-fmt-pill primary">.PNG</span>
+            <span class="v-fmt-pill primary">.JPG</span>
+            <span class="v-fmt-pill primary">.WEBP</span>
+            <span class="v-fmt-pill">.BMP</span>
+            <span class="v-fmt-pill">.GIF</span>
+            <span class="v-fmt-pill">.SVG</span>
+            <span class="v-fmt-pill">.AVIF</span>
+          </div>
+
+          <span class="f-btn f-btn-primary" style="padding: 8px 18px; font-size: 13px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Select Images</span>
+          </span>
+        </div>
+
+        <!-- Right: Batch Settings Panel -->
+        <div class="v-panel">
+          <div style="display:flex; flex-direction:column; gap:13px;">
+            <div class="v-panel-header">
+              <div class="v-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>Batch Settings</span>
+              </div>
+              <span class="v-panel-tag">Multi-Image</span>
+            </div>
+
+            <!-- Output Format -->
+            <div>
+              <div class="v-field-label">
+                <label for="b-format-select">Output Format</label>
+              </div>
+              <select id="b-format-select" class="v-select">
+                <option value="webp">WEBP (Modern Web — Smallest)</option>
+                <option value="jpeg">JPG (Compressed)</option>
+                <option value="png">PNG (Lossless)</option>
+              </select>
+            </div>
+
+            <!-- Quality Slider -->
+            <div id="b-quality-row">
+              <div class="v-field-label">
+                <label for="b-quality-slider">Compression Quality</label>
+                <strong id="b-quality-label" style="color:var(--accent-bright); font-family:var(--font-mono);">88%</strong>
+              </div>
+              <input type="range" id="b-quality-slider" class="f-slider" min="10" max="100" value="88" />
+            </div>
+
+            <!-- Resize Mode -->
+            <div>
+              <div class="v-field-label">
+                <label for="b-resize-select">Resize Option</label>
+                <span style="font-size:11px; color:var(--text-muted);">Preserves aspect ratio</span>
+              </div>
+              <select id="b-resize-select" class="v-select">
+                <option value="original">Original Dimensions</option>
+                <option value="maxWidth">Fit Max Width (px)</option>
+                <option value="maxHeight">Fit Max Height (px)</option>
+                <option value="percent">Scale by Percentage (%)</option>
+              </select>
+            </div>
+
+            <!-- Resize Value -->
+            <div id="b-resize-value-row" class="hidden">
+              <div class="v-field-label">
+                <label for="b-resize-value" id="b-resize-value-label">Max Width (px)</label>
+              </div>
+              <input type="number" id="b-resize-value" class="p-input" min="1" max="16000" value="1920" />
+            </div>
+
+            <!-- Filename Suffix -->
+            <div>
+              <div class="v-field-label">
+                <label for="b-suffix-input">Filename Suffix (Optional)</label>
+              </div>
+              <input type="text" id="b-suffix-input" class="p-input" placeholder="e.g. _web (leave empty to keep original name)" />
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="v-actions">
+            <button type="button" id="b-btn-convert" class="f-btn f-btn-primary" style="flex:1;" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="b-btn-convert-label">Convert Images</span>
+            </button>
+
+            <button type="button" id="b-btn-cancel" class="f-btn f-btn-danger hidden">
+              <span>Cancel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Card -->
+      <section id="b-progress-section" class="v-progress-card hidden">
+        <div class="v-progress-top">
+          <div class="v-progress-left">
+            <div id="b-progress-spinner" class="v-spinner-box">
+              <svg class="v-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle opacity="0.25" cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="b-counter-badge" class="v-preset-badge" style="background:var(--accent-soft); color:var(--accent-bright);">Image 1 / 1</span>
+                <h3 id="b-active-file-title" style="font-size:13.5px; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Converting...</h3>
+              </div>
+              <p id="b-active-stage-text" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Processing batch...</p>
+            </div>
+          </div>
+
+          <div class="v-progress-stats">
+            <div>
+              <div class="v-stat-label">Progress</div>
+              <div id="b-progress-percent" class="v-stat-pct">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-progress-track">
+          <div id="b-progress-bar-fill" class="v-progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Batch Queue & Results Section -->
+      <section id="b-queue-section" class="v-queue-section hidden">
+        <div class="v-queue-header">
+          <div class="v-queue-title-wrap">
+            <h2 style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Image Queue</h2>
+            <span id="b-queue-count-badge" class="v-status-pill v-status-queued">0 images</span>
+            <span id="b-savings-badge" class="v-status-pill v-status-completed hidden"></span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="b-btn-download-zip" class="f-btn f-btn-sm v-btn-success hidden">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download ZIP</span>
+            </button>
+            <button type="button" id="b-btn-download-all" class="f-btn f-btn-sm hidden">
+              <span>Download All</span>
+            </button>
+            <button type="button" id="b-btn-clear" class="f-btn f-btn-sm">
+              <span>Clear Queue</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="b-queue-list" class="v-queue-list"></div>
+      </section>
+
+      <!-- Subtle Engine Info Bar -->
+      <div class="v-engine-footer-note">
+        <span>Powered by Native HTML5 Canvas + JSZip (100% Client-Side)</span>
+        <span>Batch convert &amp; resize .PNG, .JPG, .WEBP, .GIF, .BMP, .SVG, .AVIF</span>
       </div>
     </div>
   </section>
@@ -6401,12 +6616,15 @@
       const modeTabImage = document.getElementById('modeTabImage');
       const modeTabVideo = document.getElementById('modeTabVideo');
       const modeTabPdf = document.getElementById('modeTabPdf');
+      const modeTabBatch = document.getElementById('modeTabBatch');
       const imageWorkspace = document.getElementById('imageWorkspace');
       const videoWorkspace = document.getElementById('videoWorkspace');
       const pdfWorkspace = document.getElementById('pdfWorkspace');
+      const batchWorkspace = document.getElementById('batchWorkspace');
       const imageCommandActions = document.getElementById('imageCommandActions');
       const videoCommandActions = document.getElementById('videoCommandActions');
       const pdfCommandActions = document.getElementById('pdfCommandActions');
+      const batchCommandActions = document.getElementById('batchCommandActions');
       const statusPill = document.getElementById('statusPill');
 
       let engineInitializedOnce = false;
@@ -6416,18 +6634,22 @@
         const isImage = mode === 'image';
         const isVideo = mode === 'video';
         const isPdf = mode === 'pdf';
+        const isBatch = mode === 'batch';
 
         modeTabImage.classList.toggle('active', isImage);
         modeTabVideo.classList.toggle('active', isVideo);
         modeTabPdf.classList.toggle('active', isPdf);
+        modeTabBatch.classList.toggle('active', isBatch);
 
         imageWorkspace.classList.toggle('hidden', !isImage);
         videoWorkspace.classList.toggle('hidden', !isVideo);
         pdfWorkspace.classList.toggle('hidden', !isPdf);
+        batchWorkspace.classList.toggle('hidden', !isBatch);
 
         imageCommandActions.classList.toggle('hidden', !isImage);
         videoCommandActions.classList.toggle('hidden', !isVideo);
         pdfCommandActions.classList.toggle('hidden', !isPdf);
+        batchCommandActions.classList.toggle('hidden', !isBatch);
         if (statusPill) statusPill.classList.toggle('hidden', !isImage);
 
         if (isVideo && !engineInitializedOnce) {
@@ -6443,6 +6665,7 @@
       modeTabImage.addEventListener('click', () => switchStudioMode('image'));
       modeTabVideo.addEventListener('click', () => switchStudioMode('video'));
       modeTabPdf.addEventListener('click', () => switchStudioMode('pdf'));
+      modeTabBatch.addEventListener('click', () => switchStudioMode('batch'));
 
       // ==========================================
       // 1. STATE & CONFIGURATION
@@ -8099,6 +8322,561 @@
         window.__switchStudioMode('image');
         window.__loadImageIntoEditor(file);
         showPdfToast(`Opened Page ${pageObj.pageNum} in Image Editor`, 'success');
+      });
+    })();
+  </script>
+
+  <!-- ======================================================================
+       BATCH IMAGE CONVERTER (HTML5 CANVAS + JSZIP)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const JSZIP_MIRRORS = [
+        'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+      ];
+
+      const bState = {
+        queue: [], // { id, file, name, baseName, ext, size, thumbUrl, status, origW, origH, outW, outH, outSize, outBlob, outUrl, outName, outMime, errorMsg }
+        isConverting: false,
+        cancelRequested: false
+      };
+
+      const el = {
+        dropZone: document.getElementById('b-drop-zone'),
+        fileInput: document.getElementById('b-file-input'),
+
+        formatSelect: document.getElementById('b-format-select'),
+        qualityRow: document.getElementById('b-quality-row'),
+        qualitySlider: document.getElementById('b-quality-slider'),
+        qualityLabel: document.getElementById('b-quality-label'),
+        resizeSelect: document.getElementById('b-resize-select'),
+        resizeValueRow: document.getElementById('b-resize-value-row'),
+        resizeValueLabel: document.getElementById('b-resize-value-label'),
+        resizeValue: document.getElementById('b-resize-value'),
+        suffixInput: document.getElementById('b-suffix-input'),
+
+        btnConvert: document.getElementById('b-btn-convert'),
+        btnConvertLabel: document.getElementById('b-btn-convert-label'),
+        btnCancel: document.getElementById('b-btn-cancel'),
+
+        progressSection: document.getElementById('b-progress-section'),
+        progressSpinner: document.getElementById('b-progress-spinner'),
+        counterBadge: document.getElementById('b-counter-badge'),
+        activeFileTitle: document.getElementById('b-active-file-title'),
+        activeStageText: document.getElementById('b-active-stage-text'),
+        progressPercent: document.getElementById('b-progress-percent'),
+        progressBarFill: document.getElementById('b-progress-bar-fill'),
+
+        queueSection: document.getElementById('b-queue-section'),
+        queueCountBadge: document.getElementById('b-queue-count-badge'),
+        savingsBadge: document.getElementById('b-savings-badge'),
+        btnDownloadZip: document.getElementById('b-btn-download-zip'),
+        btnDownloadAll: document.getElementById('b-btn-download-all'),
+        btnClear: document.getElementById('b-btn-clear'),
+        queueList: document.getElementById('b-queue-list'),
+
+        toastContainer: document.getElementById('v-toast-container')
+      };
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+        const val = bytes / Math.pow(1024, i);
+        return `${val >= 100 || i === 0 ? val.toFixed(0) : val.toFixed(2)} ${units[i]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showBatchToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        toast.className = `v-toast ${type}`;
+        toast.textContent = message;
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        el.toastContainer.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateY(0)';
+        });
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 260);
+        }, 3400);
+      }
+
+      function loadScriptTag(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error(`Failed to load ${url}`));
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensureJsZip() {
+        if (window.JSZip) return window.JSZip;
+        let lastErr = null;
+        for (const url of JSZIP_MIRRORS) {
+          try {
+            await loadScriptTag(url);
+            if (window.JSZip) return window.JSZip;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Unable to load JSZip from CDN.');
+      }
+
+      function addImagesToQueue(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        let added = 0;
+        files.forEach((file) => {
+          const isImg = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|bmp|gif|svg|avif|ico)$/i.test(file.name);
+          if (!isImg) {
+            showBatchToast(`Skipped "${file.name}" — not an image file`, 'warning');
+            return;
+          }
+          const dotIdx = file.name.lastIndexOf('.');
+          const baseName = dotIdx > 0 ? file.name.slice(0, dotIdx) : file.name;
+          const ext = dotIdx > 0 ? file.name.slice(dotIdx + 1).toUpperCase() : 'IMG';
+
+          bState.queue.push({
+            id: `bjob_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            file,
+            name: file.name,
+            baseName,
+            ext,
+            size: file.size,
+            thumbUrl: URL.createObjectURL(file),
+            status: 'queued',
+            origW: 0,
+            origH: 0,
+            outW: 0,
+            outH: 0,
+            outSize: 0,
+            outBlob: null,
+            outUrl: null,
+            outName: '',
+            outMime: '',
+            errorMsg: ''
+          });
+          added++;
+        });
+
+        if (added > 0) {
+          showBatchToast(`Added ${added} image${added > 1 ? 's' : ''} to batch queue`, 'success');
+          renderQueue();
+          updateButtons();
+        }
+      }
+
+      function removeItem(id) {
+        const idx = bState.queue.findIndex((i) => i.id === id);
+        if (idx === -1) return;
+        const item = bState.queue[idx];
+        if (item.status === 'converting') return;
+        if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl);
+        if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+        bState.queue.splice(idx, 1);
+        renderQueue();
+        updateButtons();
+      }
+
+      function clearQueue() {
+        if (bState.isConverting) return;
+        bState.queue.forEach((item) => {
+          if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl);
+          if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+        });
+        bState.queue = [];
+        el.progressSection.classList.add('hidden');
+        renderQueue();
+        updateButtons();
+        showBatchToast('Batch queue cleared', 'info');
+      }
+
+      function updateButtons() {
+        const total = bState.queue.length;
+        const completed = bState.queue.filter((i) => i.status === 'completed' && i.outBlob);
+        const fmtLabel = el.formatSelect.value === 'jpeg' ? 'JPG' : el.formatSelect.value.toUpperCase();
+
+        if (bState.isConverting) {
+          el.btnConvert.disabled = true;
+          el.btnConvertLabel.textContent = 'Converting...';
+          el.btnCancel.classList.remove('hidden');
+          el.btnClear.disabled = true;
+        } else {
+          el.btnCancel.classList.add('hidden');
+          el.btnClear.disabled = false;
+          el.btnConvert.disabled = total === 0;
+          el.btnConvertLabel.textContent = total > 0
+            ? `Convert ${total} Image${total > 1 ? 's' : ''} to ${fmtLabel}`
+            : 'Convert Images';
+        }
+
+        const hasCompleted = completed.length > 0 && !bState.isConverting;
+        el.btnDownloadZip.classList.toggle('hidden', !hasCompleted);
+        el.btnDownloadAll.classList.toggle('hidden', completed.length < 2 || bState.isConverting);
+
+        if (completed.length > 0) {
+          const origTotal = completed.reduce((acc, i) => acc + i.size, 0);
+          const outTotal = completed.reduce((acc, i) => acc + i.outSize, 0);
+          const diffPct = origTotal > 0 ? ((outTotal - origTotal) / origTotal) * 100 : 0;
+          const sign = diffPct > 0 ? '+' : '';
+          el.savingsBadge.textContent = `Total: ${formatBytes(origTotal)} → ${formatBytes(outTotal)} (${sign}${diffPct.toFixed(1)}%)`;
+          el.savingsBadge.classList.remove('hidden');
+        } else {
+          el.savingsBadge.classList.add('hidden');
+        }
+      }
+
+      function loadImageElement(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Failed to decode image'));
+          img.src = url;
+        });
+      }
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (blob) => (blob ? resolve(blob) : reject(new Error('Canvas encoding failed'))),
+            mime,
+            quality
+          );
+        });
+      }
+
+      function computeTargetDims(w, h, mode, val) {
+        if (mode === 'original' || !val || val <= 0) return { width: w, height: h };
+        if (mode === 'maxWidth') {
+          if (w <= val) return { width: w, height: h };
+          return { width: Math.round(val), height: Math.max(1, Math.round(h * (val / w))) };
+        }
+        if (mode === 'maxHeight') {
+          if (h <= val) return { width: w, height: h };
+          return { width: Math.max(1, Math.round(w * (val / h))), height: Math.round(val) };
+        }
+        if (mode === 'percent') {
+          const factor = Math.min(400, Math.max(1, val)) / 100;
+          return { width: Math.max(1, Math.round(w * factor)), height: Math.max(1, Math.round(h * factor)) };
+        }
+        return { width: w, height: h };
+      }
+
+      async function runBatchConvert() {
+        if (bState.isConverting || !bState.queue.length) return;
+
+        const fmt = el.formatSelect.value; // 'webp' | 'jpeg' | 'png'
+        const ext = fmt === 'jpeg' ? 'jpg' : fmt;
+        const mime = `image/${fmt}`;
+        const quality = fmt === 'png' ? undefined : parseInt(el.qualitySlider.value, 10) / 100;
+        const resizeMode = el.resizeSelect.value;
+        const resizeVal = parseFloat(el.resizeValue.value) || 0;
+        const suffix = (el.suffixInput.value || '').trim();
+
+        bState.isConverting = true;
+        bState.cancelRequested = false;
+        updateButtons();
+
+        el.progressSection.classList.remove('hidden');
+        el.progressSpinner.classList.remove('hidden');
+        el.progressPercent.textContent = '0%';
+        el.progressBarFill.style.width = '0%';
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const total = bState.queue.length;
+
+        for (let i = 0; i < total; i++) {
+          if (bState.cancelRequested) break;
+          const item = bState.queue[i];
+          item.status = 'converting';
+          item.errorMsg = '';
+
+          el.counterBadge.textContent = `Image ${i + 1} / ${total}`;
+          el.activeFileTitle.textContent = item.name;
+          el.activeStageText.textContent = `Encoding to ${ext.toUpperCase()}...`;
+          renderQueue();
+
+          try {
+            const img = await loadImageElement(item.thumbUrl);
+            const origW = img.naturalWidth || img.width;
+            const origH = img.naturalHeight || img.height;
+            const { width, height } = computeTargetDims(origW, origH, resizeMode, resizeVal);
+
+            canvas.width = width;
+            canvas.height = height;
+            if (fmt === 'jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, width, height);
+            } else {
+              ctx.clearRect(0, 0, width, height);
+            }
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const blob = await canvasToBlob(canvas, mime, quality);
+            if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+
+            item.origW = origW;
+            item.origH = origH;
+            item.outW = width;
+            item.outH = height;
+            item.outBlob = blob;
+            item.outSize = blob.size;
+            item.outUrl = URL.createObjectURL(blob);
+            item.outMime = mime;
+            item.outName = `${item.baseName}${suffix}.${ext}`;
+            item.status = 'completed';
+          } catch (err) {
+            console.error('Batch convert error:', err);
+            item.status = 'error';
+            item.errorMsg = err.message || 'Conversion failed';
+          }
+
+          const pct = Math.round(((i + 1) / total) * 100);
+          el.progressPercent.textContent = `${pct}%`;
+          el.progressBarFill.style.width = `${pct}%`;
+          renderQueue();
+        }
+
+        bState.isConverting = false;
+        el.progressSpinner.classList.add('hidden');
+        if (bState.cancelRequested) {
+          el.activeStageText.textContent = 'Batch conversion cancelled.';
+          showBatchToast('Batch conversion cancelled', 'warning');
+        } else {
+          const okCount = bState.queue.filter((i) => i.status === 'completed').length;
+          el.activeStageText.textContent = `Converted ${okCount} of ${total} image(s) to ${ext.toUpperCase()}!`;
+          showBatchToast(`Converted ${okCount} image${okCount > 1 ? 's' : ''} to ${ext.toUpperCase()}!`, 'success');
+        }
+        renderQueue();
+        updateButtons();
+      }
+
+      function renderQueue() {
+        if (!bState.queue.length) {
+          el.queueSection.classList.add('hidden');
+          el.queueList.innerHTML = '';
+          return;
+        }
+
+        el.queueSection.classList.remove('hidden');
+        el.queueCountBadge.textContent = `${bState.queue.length} image${bState.queue.length > 1 ? 's' : ''}`;
+
+        el.queueList.innerHTML = bState.queue.map((item) => {
+          let statusBadge = '';
+          if (item.status === 'queued') statusBadge = `<span class="v-status-pill v-status-queued">Queued</span>`;
+          else if (item.status === 'converting') statusBadge = `<span class="v-status-pill v-status-converting">Converting...</span>`;
+          else if (item.status === 'completed') statusBadge = `<span class="v-status-pill v-status-completed">✓ Done</span>`;
+          else if (item.status === 'error') statusBadge = `<span class="v-status-pill v-status-error">Error</span>`;
+
+          let metaHtml = `<span>${formatBytes(item.size)}</span>`;
+          if (item.status === 'completed' && item.outSize > 0) {
+            const diffPct = ((item.outSize - item.size) / item.size) * 100;
+            const sign = diffPct > 0 ? '+' : '';
+            const badgeCls = diffPct <= 0 ? 'v-status-completed' : 'v-status-cancelled';
+            metaHtml = `
+              <span>${item.outW}×${item.outH}</span>
+              <span>•</span>
+              <span style="text-decoration:line-through; opacity:0.7;">${formatBytes(item.size)}</span>
+              <span>→</span>
+              <strong style="color:var(--text-primary);">${formatBytes(item.outSize)}</strong>
+              <span class="v-status-pill ${badgeCls}" style="padding:1px 6px; font-size:10px;">${sign}${diffPct.toFixed(1)}%</span>
+            `;
+          }
+
+          let actionsHtml = '';
+          if (item.status === 'completed' && item.outUrl) {
+            actionsHtml += `
+              <button type="button" data-b-action="edit" data-b-id="${item.id}" class="f-btn f-btn-sm" title="Open in Image Editor">Edit</button>
+              <a href="${item.outUrl}" download="${escapeHtml(item.outName)}" class="f-btn f-btn-sm v-btn-success">Download</a>
+            `;
+          }
+          if (item.status !== 'converting') {
+            actionsHtml += `<button type="button" data-b-action="remove" data-b-id="${item.id}" class="f-btn f-btn-sm f-btn-danger">Remove</button>`;
+          }
+
+          const errHtml = item.status === 'error' && item.errorMsg
+            ? `<div class="v-item-error">${escapeHtml(item.errorMsg)}</div>`
+            : '';
+
+          return `
+            <div class="v-queue-item ${item.status === 'converting' ? 'converting' : ''}">
+              <div class="v-queue-item-left">
+                <img src="${item.outUrl || item.thumbUrl}" alt="" style="width:42px; height:42px; object-fit:cover; border-radius:8px; border:1px solid var(--border-control); background:#07090d; flex-shrink:0;" />
+                <div class="v-item-info">
+                  <div class="v-item-top">
+                    <span class="v-item-name" title="${escapeHtml(item.outName || item.name)}">${escapeHtml(item.outName || item.name)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="v-item-meta">${metaHtml}</div>
+                  ${errHtml}
+                </div>
+              </div>
+              <div class="v-item-actions">${actionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function downloadBatchZip() {
+        const completed = bState.queue.filter((i) => i.status === 'completed' && i.outBlob);
+        if (!completed.length) return;
+        const origHtml = el.btnDownloadZip.innerHTML;
+        el.btnDownloadZip.disabled = true;
+        el.btnDownloadZip.textContent = 'Creating ZIP...';
+
+        try {
+          const JSZip = await ensureJsZip();
+          const zip = new JSZip();
+          const usedNames = new Set();
+          completed.forEach((item) => {
+            let fname = item.outName;
+            let counter = 1;
+            while (usedNames.has(fname.toLowerCase())) {
+              const dot = item.outName.lastIndexOf('.');
+              fname = `${item.outName.slice(0, dot)}_${counter++}${item.outName.slice(dot)}`;
+            }
+            usedNames.add(fname.toLowerCase());
+            zip.file(fname, item.outBlob);
+          });
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const zipUrl = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = zipUrl;
+          a.download = `batch_converted_${completed.length}_images.zip`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
+          showBatchToast(`Downloaded ZIP with ${completed.length} images`, 'success');
+        } catch (err) {
+          console.error('Batch ZIP error:', err);
+          showBatchToast(`ZIP failed: ${err.message || err}`, 'error');
+        } finally {
+          el.btnDownloadZip.disabled = false;
+          el.btnDownloadZip.innerHTML = origHtml;
+        }
+      }
+
+      function downloadAllIndividually() {
+        const completed = bState.queue.filter((i) => i.status === 'completed' && i.outUrl);
+        if (!completed.length) return;
+        completed.forEach((item, idx) => {
+          setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = item.outUrl;
+            a.download = item.outName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, idx * 250);
+        });
+        showBatchToast(`Downloading ${completed.length} images...`, 'success');
+      }
+
+      // Event Listeners
+      el.dropZone.addEventListener('click', () => el.fileInput.click());
+      el.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.fileInput.click();
+        }
+      });
+
+      el.fileInput.addEventListener('change', (e) => {
+        addImagesToQueue(e.target.files);
+        el.fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        el.dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.add('v-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        el.dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.dropZone.classList.remove('v-dragover');
+        });
+      });
+      el.dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          addImagesToQueue(e.dataTransfer.files);
+        }
+      });
+
+      el.formatSelect.addEventListener('change', () => {
+        const isLossy = el.formatSelect.value === 'jpeg' || el.formatSelect.value === 'webp';
+        el.qualityRow.classList.toggle('hidden', !isLossy);
+        updateButtons();
+      });
+
+      el.qualitySlider.addEventListener('input', () => {
+        el.qualityLabel.textContent = `${el.qualitySlider.value}%`;
+      });
+
+      el.resizeSelect.addEventListener('change', () => {
+        const mode = el.resizeSelect.value;
+        el.resizeValueRow.classList.toggle('hidden', mode === 'original');
+        if (mode === 'maxWidth') {
+          el.resizeValueLabel.textContent = 'Max Width (px)';
+          el.resizeValue.value = 1920;
+        } else if (mode === 'maxHeight') {
+          el.resizeValueLabel.textContent = 'Max Height (px)';
+          el.resizeValue.value = 1080;
+        } else if (mode === 'percent') {
+          el.resizeValueLabel.textContent = 'Scale Percentage (%)';
+          el.resizeValue.value = 50;
+        }
+      });
+
+      el.btnConvert.addEventListener('click', runBatchConvert);
+      el.btnCancel.addEventListener('click', () => {
+        bState.cancelRequested = true;
+      });
+      el.btnDownloadZip.addEventListener('click', downloadBatchZip);
+      el.btnDownloadAll.addEventListener('click', downloadAllIndividually);
+      el.btnClear.addEventListener('click', clearQueue);
+
+      el.queueList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-b-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-b-action');
+        const id = btn.getAttribute('data-b-id');
+        if (action === 'remove') removeItem(id);
+        if (action === 'edit') {
+          const item = bState.queue.find((i) => i.id === id);
+          if (!item || !item.outBlob || typeof window.__loadImageIntoEditor !== 'function') return;
+          const file = new File([item.outBlob], item.outName, { type: item.outMime });
+          window.__switchStudioMode('image');
+          window.__loadImageIntoEditor(file);
+          showBatchToast(`Opened "${item.outName}" in Image Editor`, 'success');
+        }
       });
     })();
   </script>
